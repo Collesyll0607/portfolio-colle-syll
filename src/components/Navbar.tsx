@@ -11,26 +11,28 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, onToggleTheme }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('#accueil');
+  const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 16);
 
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const progress = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
       setScrollProgress(progress);
 
       const sectionIds = NAV_ITEMS.map((item) => item.href.replace('#', ''));
-      const scrollPosition = window.scrollY + 160;
+      const scrollPosition = window.scrollY + 180;
 
+      let found = '';
       for (let i = sectionIds.length - 1; i >= 0; i--) {
         const element = document.getElementById(sectionIds[i]);
         if (element && element.offsetTop <= scrollPosition) {
-          setActiveSection(`#${sectionIds[i]}`);
+          found = `#${sectionIds[i]}`;
           break;
         }
       }
+      setActiveSection(found);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -47,46 +49,35 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, onToggleTheme }) => {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-brand-cream/92 dark:bg-brand-darkBg/92 backdrop-blur-lg border-b border-brand-primary/10 dark:border-brand-darkBorder shadow-soft py-3'
-          : 'bg-transparent py-4 sm:py-5'
+          ? 'bg-canvas/90 dark:bg-dark-canvas/90 backdrop-blur-md border-b border-hairline dark:border-dark-border py-3.5'
+          : 'bg-transparent py-5'
       }`}
     >
-      {/* Barre de progression de lecture discrète */}
+      {/* Barre de progression très fine */}
       <div
         aria-hidden="true"
-        className="absolute top-0 left-0 h-[2.5px] bg-gradient-to-r from-brand-primary via-brand-secondary to-brand-orange transition-[width] duration-150 ease-out"
+        className="absolute top-0 left-0 h-[2px] bg-forest dark:bg-forest-secondary transition-[width] duration-150 ease-out"
         style={{ width: `${scrollProgress}%` }}
       />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav
-          className="flex items-center justify-between"
-          aria-label="Navigation principale"
-        >
-          {/* Logo typographique CS + Nom */}
+
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <nav className="flex items-center justify-between" aria-label="Navigation principale">
+          {/* Logo typographique sobre */}
           <a
             href="#accueil"
-            onClick={() => handleNavClick('#accueil')}
+            onClick={() => handleNavClick('')}
             className="group flex items-center gap-3 focus:outline-none"
           >
-            <div className="relative w-10 h-10 rounded-xl bg-brand-primary text-brand-cream flex items-center justify-center font-extrabold text-base tracking-tight shadow-sm group-hover:bg-brand-secondary transition-colors">
-              <span>{PROFILE_DATA.initials}</span>
-              <span
-                aria-hidden="true"
-                className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-brand-orange"
-              />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-extrabold text-base tracking-tight text-brand-charcoal dark:text-brand-cream group-hover:text-brand-primary dark:group-hover:text-emerald-300 transition-colors">
-                {PROFILE_DATA.fullName}
-              </span>
-              <span className="font-mono text-[11px] text-brand-charcoal/65 dark:text-brand-cream/65">
-                Data • IA • Full-Stack
-              </span>
-            </div>
+            <span className="w-9 h-9 rounded-lg bg-forest text-white flex items-center justify-center font-display font-extrabold text-sm tracking-tight transition-colors group-hover:bg-forest-secondary">
+              {PROFILE_DATA.initials}
+            </span>
+            <span className="font-display font-bold text-base tracking-tight text-ink dark:text-dark-ink">
+              {PROFILE_DATA.fullName}
+            </span>
           </a>
 
-          {/* Liens de navigation Desktop */}
-          <ul className="hidden lg:flex items-center gap-1 bg-brand-white/80 dark:bg-brand-darkSurface/80 px-2 py-1.5 rounded-full border border-brand-primary/10 dark:border-brand-darkBorder backdrop-blur-sm">
+          {/* Navigation Desktop épurée */}
+          <ul className="hidden lg:flex items-center gap-1">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.href;
               return (
@@ -94,10 +85,10 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, onToggleTheme }) => {
                   <a
                     href={item.href}
                     onClick={() => handleNavClick(item.href)}
-                    className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-all duration-200 ${
+                    className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
                       isActive
-                        ? 'bg-brand-primary text-brand-cream shadow-sm dark:bg-brand-secondary'
-                        : 'text-brand-charcoal/80 dark:text-brand-cream/80 hover:text-brand-primary dark:hover:text-brand-cream hover:bg-brand-primary/5 dark:hover:bg-brand-white/5'
+                        ? 'text-forest dark:text-white bg-forest-muted dark:bg-dark-surface font-semibold'
+                        : 'text-ink-secondary dark:text-dark-secondary hover:text-ink dark:hover:text-dark-ink hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
                     }`}
                   >
                     {item.label}
@@ -107,29 +98,25 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, onToggleTheme }) => {
             })}
           </ul>
 
-          {/* Actions Desktop : Thème + Télécharger mon CV */}
-          <div className="hidden lg:flex items-center gap-3">
+          {/* Actions Desktop : Thème + CV discret */}
+          <div className="hidden lg:flex items-center gap-2.5">
             <button
               type="button"
               onClick={onToggleTheme}
               aria-label={isDark ? 'Activer le mode clair' : 'Activer le mode sombre'}
               title={isDark ? 'Mode clair' : 'Mode sombre'}
-              className="p-2.5 rounded-xl border border-brand-primary/15 dark:border-brand-darkBorder bg-brand-white dark:bg-brand-darkSurface text-brand-charcoal dark:text-brand-cream hover:border-brand-secondary transition-colors"
+              className="p-2 rounded-lg border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface text-ink-secondary dark:text-dark-secondary hover:text-ink dark:hover:text-dark-ink hover:border-forest/30 transition-colors"
             >
-              {isDark ? (
-                <Sun className="w-4 h-4 text-brand-orange" />
-              ) : (
-                <Moon className="w-4 h-4 text-brand-primary" />
-              )}
+              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
 
             <a
               href={PROFILE_DATA.cvUrl}
               download={PROFILE_DATA.cvFileName}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-brand-primary text-brand-cream hover:bg-brand-secondary dark:bg-brand-orange dark:text-brand-charcoal dark:hover:bg-brand-orange/90 transition-all duration-200 shadow-sm hover:shadow-glow-green"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold border border-forest/25 dark:border-dark-border bg-surface dark:bg-dark-surface text-forest dark:text-dark-ink hover:bg-forest hover:text-white dark:hover:bg-forest-secondary dark:hover:border-forest-secondary transition-colors"
             >
-              <Download className="w-4 h-4" />
-              <span>Télécharger mon CV</span>
+              <Download className="w-3.5 h-3.5" />
+              <span>CV</span>
             </a>
           </div>
 
@@ -139,30 +126,26 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, onToggleTheme }) => {
               type="button"
               onClick={onToggleTheme}
               aria-label={isDark ? 'Activer le mode clair' : 'Activer le mode sombre'}
-              className="p-2.5 rounded-xl border border-brand-primary/15 dark:border-brand-darkBorder bg-brand-white dark:bg-brand-darkSurface text-brand-charcoal dark:text-brand-cream"
+              className="p-2 rounded-lg border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface text-ink dark:text-dark-ink"
             >
-              {isDark ? (
-                <Sun className="w-4 h-4 text-brand-orange" />
-              ) : (
-                <Moon className="w-4 h-4 text-brand-primary" />
-              )}
+              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
-              aria-label="Ouvrir ou fermer le menu de navigation"
-              className="p-2.5 rounded-xl border border-brand-primary/15 dark:border-brand-darkBorder bg-brand-white dark:bg-brand-darkSurface text-brand-charcoal dark:text-brand-cream"
+              aria-label="Ouvrir ou fermer le menu"
+              className="p-2 rounded-lg border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface text-ink dark:text-dark-ink"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </nav>
 
-        {/* Menu Mobile Déroulant */}
+        {/* Menu Mobile */}
         {mobileMenuOpen && (
-          <div className="lg:hidden mt-3 p-4 rounded-2xl bg-brand-white dark:bg-brand-darkSurface border border-brand-primary/15 dark:border-brand-darkBorder shadow-elevated">
+          <div className="lg:hidden mt-3 p-4 rounded-xl bg-surface dark:bg-dark-surface border border-hairline dark:border-dark-border shadow-card">
             <ul className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => {
                 const isActive = activeSection === item.href;
@@ -171,10 +154,10 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, onToggleTheme }) => {
                     <a
                       href={item.href}
                       onClick={() => handleNavClick(item.href)}
-                      className={`block px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
+                      className={`block px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                         isActive
-                          ? 'bg-brand-primary text-brand-cream dark:bg-brand-secondary'
-                          : 'text-brand-charcoal dark:text-brand-cream hover:bg-brand-primary/5 dark:hover:bg-brand-white/5'
+                          ? 'bg-forest-muted dark:bg-dark-canvas text-forest dark:text-white font-semibold'
+                          : 'text-ink-secondary dark:text-dark-secondary hover:text-ink dark:hover:text-dark-ink'
                       }`}
                     >
                       {item.label}
@@ -184,15 +167,15 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, onToggleTheme }) => {
               })}
             </ul>
 
-            <div className="mt-4 pt-3 border-t border-brand-primary/10 dark:border-brand-darkBorder">
+            <div className="mt-3 pt-3 border-t border-hairline dark:border-dark-border">
               <a
                 href={PROFILE_DATA.cvUrl}
                 download={PROFILE_DATA.cvFileName}
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold bg-brand-primary text-brand-cream hover:bg-brand-secondary dark:bg-brand-orange dark:text-brand-charcoal transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-forest text-white hover:bg-forest-secondary transition-colors"
               >
                 <Download className="w-4 h-4" />
-                <span>Télécharger mon CV</span>
+                <span>Télécharger mon CV (PDF)</span>
               </a>
             </div>
           </div>

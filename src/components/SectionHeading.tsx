@@ -1,32 +1,38 @@
 import React from 'react';
 
 interface SectionHeadingProps {
-  badge: string;
+  index?: string;
+  eyebrow: string;
   title: string;
   subtitle?: string;
-  align?: 'left' | 'center';
 }
 
 export const SectionHeading: React.FC<SectionHeadingProps> = ({
-  badge,
+  index,
+  eyebrow,
   title,
   subtitle,
-  align = 'left',
 }) => {
-  const alignmentClasses =
-    align === 'center' ? 'text-center mx-auto items-center' : 'text-left items-start';
-
   return (
-    <div className={`flex flex-col max-w-3xl mb-12 ${alignmentClasses}`}>
-      <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono font-semibold uppercase tracking-wider bg-brand-primary/10 text-brand-primary dark:bg-brand-secondary/30 dark:text-emerald-300 border border-brand-primary/15 dark:border-brand-secondary/40 mb-3.5">
-        <span className="w-1.5 h-1.5 rounded-full bg-brand-orange" />
-        {badge}
+    <div className="max-w-3xl mb-12 sm:mb-14">
+      <div className="flex items-center gap-2.5 mb-3">
+        {index && (
+          <span className="font-mono text-xs font-semibold text-forest-secondary dark:text-emerald-400">
+            {index}
+          </span>
+        )}
+        <span className="w-6 h-px bg-forest/30 dark:bg-emerald-400/40" aria-hidden="true" />
+        <span className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-forest-secondary dark:text-emerald-400">
+          {eyebrow}
+        </span>
       </div>
-      <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-brand-charcoal dark:text-brand-cream leading-tight">
+
+      <h2 className="font-display text-2xl sm:text-3xl lg:text-[36px] font-extrabold tracking-tight text-ink dark:text-dark-ink leading-[1.18]">
         {title}
       </h2>
+
       {subtitle && (
-        <p className="mt-3.5 text-base sm:text-lg text-brand-charcoal/75 dark:text-brand-cream/75 leading-relaxed">
+        <p className="mt-4 text-base sm:text-[17px] text-ink-secondary dark:text-dark-secondary leading-relaxed">
           {subtitle}
         </p>
       )}

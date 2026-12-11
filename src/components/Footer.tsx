@@ -6,40 +6,38 @@ export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-brand-primary text-brand-cream border-t border-brand-secondary/30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-brand-secondary/40">
-          {/* Colonne Identité & Slogan */}
+    <footer className="bg-forest text-white border-t border-forest-secondary/30">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+          {/* Identité */}
           <div className="md:col-span-6 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-brand-secondary text-brand-cream flex items-center justify-center font-extrabold text-base border border-brand-cream/20">
+              <span className="w-9 h-9 rounded-lg bg-white/10 text-white flex items-center justify-center font-display font-extrabold text-sm border border-white/15">
                 {PROFILE_DATA.initials}
-              </div>
+              </span>
               <div>
-                <p className="font-extrabold text-lg text-brand-cream">
+                <p className="font-display font-bold text-base text-white">
                   {PROFILE_DATA.fullName}
                 </p>
-                <p className="text-xs font-mono text-brand-cream/75">
-                  {PROFILE_DATA.role} • Data &amp; Intelligence Artificielle
+                <p className="text-xs text-white/70">
+                  {PROFILE_DATA.positioning}
                 </p>
               </div>
             </div>
 
-            <blockquote className="text-sm sm:text-base italic text-brand-cream/90 border-l-2 border-brand-orange pl-3.5 max-w-lg">
-              {PROFILE_DATA.slogan}
-            </blockquote>
+            <p className="text-sm text-white/75 leading-relaxed max-w-md">
+              {PROFILE_DATA.heroHeadline}
+            </p>
 
-            <div className="flex items-center gap-2 text-xs text-brand-cream/75">
-              <MapPin className="w-4 h-4 text-brand-orange shrink-0" />
-              <span>
-                {PROFILE_DATA.university} — {PROFILE_DATA.locationDisplay}
-              </span>
+            <div className="flex items-center gap-2 text-xs text-white/65">
+              <MapPin className="w-3.5 h-3.5 shrink-0" />
+              <span>{PROFILE_DATA.location}</span>
             </div>
           </div>
 
-          {/* Colonne Navigation rapide */}
+          {/* Navigation */}
           <div className="md:col-span-3 space-y-3">
-            <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-brand-orange">
+            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white/55">
               Navigation
             </h3>
             <ul className="space-y-2 text-sm">
@@ -47,44 +45,36 @@ export const Footer: React.FC = () => {
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="text-brand-cream/80 hover:text-brand-orange transition-colors"
+                    className="text-white/75 hover:text-white transition-colors"
                   >
                     {item.label}
                   </a>
                 </li>
               ))}
-              <li>
-                <a
-                  href="#formations"
-                  className="text-brand-cream/80 hover:text-brand-orange transition-colors"
-                >
-                  Formation &amp; Certifications
-                </a>
-              </li>
             </ul>
           </div>
 
-          {/* Colonne Coordonnées */}
+          {/* Contact direct */}
           <div className="md:col-span-3 space-y-3">
-            <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-brand-orange">
-              Réseaux &amp; Contact
+            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white/55">
+              Contact &amp; Réseaux
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <a
                   href={`mailto:${PROFILE_DATA.contact.email}`}
-                  className="inline-flex items-center gap-2 text-brand-cream/85 hover:text-brand-orange transition-colors break-all"
+                  className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors break-all"
                 >
-                  <Mail className="w-4 h-4 text-brand-orange shrink-0" />
+                  <Mail className="w-4 h-4 text-white/60 shrink-0" />
                   <span>{PROFILE_DATA.contact.email}</span>
                 </a>
               </li>
               <li>
                 <a
                   href={PROFILE_DATA.contact.phoneHref}
-                  className="inline-flex items-center gap-2 text-brand-cream/85 hover:text-brand-orange transition-colors"
+                  className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors"
                 >
-                  <Phone className="w-4 h-4 text-brand-orange shrink-0" />
+                  <Phone className="w-4 h-4 text-white/60 shrink-0" />
                   <span>{PROFILE_DATA.contact.phone}</span>
                 </a>
               </li>
@@ -93,10 +83,10 @@ export const Footer: React.FC = () => {
                   href={PROFILE_DATA.contact.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-brand-cream/85 hover:text-brand-orange transition-colors"
+                  className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors"
                 >
-                  <Github className="w-4 h-4 text-brand-orange shrink-0" />
-                  <span>GitHub ({PROFILE_DATA.contact.githubHandle})</span>
+                  <Github className="w-4 h-4 text-white/60 shrink-0" />
+                  <span>{PROFILE_DATA.contact.githubDisplay}</span>
                 </a>
               </li>
               {PROFILE_DATA.contact.linkedin && (
@@ -105,9 +95,9 @@ export const Footer: React.FC = () => {
                     href={PROFILE_DATA.contact.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-brand-cream/85 hover:text-brand-orange transition-colors"
+                    className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors"
                   >
-                    <Linkedin className="w-4 h-4 text-brand-orange shrink-0" />
+                    <Linkedin className="w-4 h-4 text-white/60 shrink-0" />
                     <span>LinkedIn</span>
                   </a>
                 </li>
@@ -117,19 +107,18 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bas de pied de page */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-brand-cream/70">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
           <p>
-            © {currentYear} {PROFILE_DATA.fullName}. Conçu avec rigueur pour l’Ingénierie
-            Informatique, la Data et l’IA.
+            © {currentYear} {PROFILE_DATA.fullName}. Tous droits réservés.
           </p>
 
           <a
             href="#accueil"
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-secondary/60 hover:bg-brand-secondary text-brand-cream font-semibold transition-colors"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white font-medium transition-colors"
             aria-label="Retourner en haut de la page"
           >
             <span>Haut de page</span>
-            <ArrowUp className="w-3.5 h-3.5 text-brand-orange" />
+            <ArrowUp className="w-3.5 h-3.5" />
           </a>
         </div>
       </div>

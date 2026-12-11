@@ -3,70 +3,45 @@ export interface NavItem {
   href: string;
 }
 
-export interface VerifiableMetric {
-  value: string;
-  label: string;
-  detail: string;
-}
-
-export type SkillProficiencyLevel = 'core' | 'applied' | 'exploring';
-
-export interface SkillItem {
-  name: string;
-  level: SkillProficiencyLevel;
-  levelLabel: string;
-  context: string;
-}
-
-export interface SkillCategory {
+export interface SkillGroup {
   id: string;
+  title: string;
+  summary: string;
+  practiceNote: string;
+  iconName: 'Code2' | 'Workflow' | 'BrainCircuit' | 'Database' | 'Network' | 'Wrench';
+  items: string[];
+}
+
+export type ProjectCategory = 'all' | 'data-ia' | 'fullstack';
+
+export interface FlagshipProject {
+  id: string;
+  index: string;
   title: string;
   subtitle: string;
-  iconName: 'Code2' | 'DatabaseZap' | 'Layers' | 'HardDrive' | 'Wrench';
-  skills: SkillItem[];
-}
-
-export type ProjectDomain = 'data-ai' | 'web-software';
-
-export interface ProjectItem {
-  id: string;
-  title: string;
-  shortTag: string;
-  domain: ProjectDomain;
-  domainLabel: string;
-  status?: 'completed' | 'in-progress';
-  statusLabel?: string;
-  description: string;
-  highlights: string[];
+  category: 'data-ia' | 'fullstack';
+  categoryLabel: string;
+  shortDescription: string;
+  problem: string;
+  solution: string;
+  contribution: string;
+  features: string[];
   technologies: string[];
-  keyMetric?: string;
-  architectureType:
-    | 'youtube-pipeline'
-    | 'ml-housing'
-    | 'uasz-ml'
-    | 'edepot-microservices'
-    | 'notes-bi-dw'
-    | 'tourism-mobile'
-    | 'mamacare-ai'
-    | 'university-3tier';
-  /**
-   * Renseigner l'URL complète du dépôt GitHub (ex: "https://github.com/Collesyll0607/mon-projet")
-   * Laisser une chaîne vide "" tant que le dépôt n'est pas encore public :
-   * l'interface affichera automatiquement le badge discret « Code source bientôt disponible ».
-   */
+  keyFact: string;
+  ethicalNote?: string;
+  visualType: 'edepot' | 'mamacare' | 'youtube-pipeline' | 'ml-housing';
   githubUrl: string;
   liveUrl?: string;
 }
 
-export interface ExperienceItem {
+export interface SecondaryProject {
   id: string;
-  role: string;
-  organization: string;
-  location: string;
-  period: string;
+  title: string;
+  category: string;
   description: string;
-  missions: string[];
-  skillsDeveloped: string[];
+  technologies: string[];
+  githubUrl: string;
+  liveUrl?: string;
 }
 
 export interface EducationItem {
@@ -74,595 +49,412 @@ export interface EducationItem {
   title: string;
   institution: string;
   location: string;
-  period?: string;
-  status: string;
-  statusType: 'in-progress' | 'completed-pending-cert' | 'completed';
+  period: string;
+  statusLabel: string;
+  statusTone: 'obtained' | 'awaiting-confirmation';
   description: string;
-  focusAreas: string[];
+  details: string[];
+  certificateUrl?: string;
 }
 
-export interface LanguageItem {
-  language: string;
-  level: string;
+export interface EngagementItem {
+  id: string;
+  role: string;
+  organization: string;
+  period: string;
+  location: string;
+  summary: string;
+  missions: string[];
 }
 
 export const PROFILE_DATA = {
   fullName: 'Collé Syll',
+  fullNameUpper: 'COLLÉ SYLL',
   initials: 'CS',
-  role: 'Développeuse Web & Mobile',
-  headline: "Développeuse Web & Mobile | Passionnée par la Data et l'Intelligence Artificielle",
-  heroGreeting: 'Bonjour, je suis Collé Syll',
-  heroIntro:
-    "Étudiante en Licence 3 Ingénierie Informatique à l'Université Assane Seck de Ziguinchor, je m'intéresse particulièrement à l'exploitation des données, au Data Engineering et au Machine Learning. J'aime concevoir des applications et développer des solutions qui répondent à des problèmes concrets.",
-  slogan: '« Je transforme les données en informations utiles et les idées en solutions numériques. »',
-  degree: 'Licence 3 Ingénierie Informatique (2023 – 2026)',
-  university: 'Université Assane Seck de Ziguinchor (UASZ)',
-  country: 'Sénégal',
-  locationDisplay: 'Dakar / Ziguinchor, Sénégal',
-  primaryInterests: [
-    'Data Engineering',
-    'Data Science',
-    'Intelligence Artificielle',
-    'Machine Learning',
-  ],
-  secondaryInterests: [
-    'Développement Web',
-    'Développement Mobile',
-    'Architecture Backend & N-tier',
-    'Réseaux informatiques',
-  ],
-  careerGoal:
-    "Développer des solutions informatiques intelligentes basées sur les données et l'IA.",
-
-  languages: [
-    { language: 'Français', level: 'Courant' },
-    { language: 'Anglais', level: 'Intermédiaire' },
-    { language: 'Wolof', level: 'Langue maternelle' },
-  ] as LanguageItem[],
-
-  /**
-   * FICHIERS & LIENS CONFIGURABLES :
-   * - Votre CV officiel est intégré dans `public/cv-colle-syll.pdf`
-   * - Pour ajouter une photo de profil : déposez votre image dans `public/photo-colle-syll.jpg`
-   *   puis renseignez `avatarUrl: '/photo-colle-syll.jpg'` ci-dessous.
-   */
+  positioning: 'Ingénierie Informatique Junior | Data Engineering | IA | Développement',
+  heroHeadline:
+    'Je conçois des solutions numériques et transforme les données en outils utiles pour répondre à des problématiques concrètes.',
+  heroSummary:
+    "Formée en Ingénierie Informatique à l'UASZ et certifiée en Data Engineering via FORCE-N, je combine développement frontend et backend, conception de pipelines de données et Machine Learning pour bâtir des applications fiables et orientées impact.",
+  location: 'Dakar, Sénégal',
   cvUrl: './cv-colle-syll.pdf',
   cvFileName: 'CV_Colle_Syll_Data_Engineering_IA.pdf',
-  avatarUrl: '',
-
+  portfolioUrl: 'https://collesyll0607.github.io/',
   contact: {
     email: 'collesyll9@gmail.com',
     phone: '+221 78 462 93 02',
     phoneHref: 'tel:+221784629302',
+    location: 'Dakar, Sénégal',
     github: 'https://github.com/Collesyll0607',
-    githubHandle: '@Collesyll0607',
+    githubDisplay: 'github.com/Collesyll0607',
     /**
-     * Remplacez la chaîne vide par votre URL LinkedIn complète dès que souhaité,
-     * par exemple : 'https://www.linkedin.com/in/colle-syll/'
+     * Renseignez votre URL LinkedIn complète dès qu'elle est prête :
+     * ex. 'https://www.linkedin.com/in/colle-syll/'
      */
     linkedin: '',
-    location: 'Dakar / Ziguinchor, Sénégal',
+    ctaText:
+      'Vous avez un projet, une opportunité de stage ou souhaitez échanger autour de la technologie ? Contactons-nous.',
   },
+  languages: [
+    { name: 'Français', level: 'Courant' },
+    { name: 'Anglais', level: 'Intermédiaire' },
+    { name: 'Wolof', level: 'Langue maternelle' },
+  ],
 };
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: 'Accueil', href: '#accueil' },
   { label: 'À propos', href: '#a-propos' },
   { label: 'Compétences', href: '#competences' },
   { label: 'Projets', href: '#projets' },
-  { label: 'Expériences', href: '#experiences' },
+  { label: 'Formation', href: '#formation' },
+  { label: 'Engagement', href: '#engagement' },
   { label: 'Contact', href: '#contact' },
 ];
 
-/**
- * Statistiques 100% vérifiables issues du parcours réel et du CV de Collé Syll.
- */
-export const VERIFIABLE_METRICS: VerifiableMetric[] = [
+export const HERO_HIGHLIGHTS = [
   {
-    value: 'Licence 3',
-    label: 'Ingénierie Informatique (2023 – 2026)',
-    detail: 'Université Assane Seck de Ziguinchor (UASZ)',
+    label: 'Formation',
+    value: 'Licence 3 Ingénierie Informatique',
+    detail: 'UASZ · 2023 – 2026',
   },
   {
-    value: '7 Projets',
-    label: 'Fonctionnels & Finalisés',
-    detail: 'Data Engineering, ML, Web, Mobile & Architecture N-tier',
+    label: 'Certification',
+    value: 'Data Engineering — FORCE-N',
+    detail: 'Obtenue en 2026',
   },
   {
-    value: 'R² ≈ 0,77',
-    label: 'Modélisation prédictive ML',
-    detail: 'Random Forest appliqué à la prédiction des loyers',
-  },
-  {
-    value: '3 Langues',
-    label: 'Communication & Collaboration',
-    detail: 'Français (courant), Anglais (intermédiaire), Wolof',
+    label: 'Réalisations',
+    value: 'Pipelines Data, IA & Full-Stack',
+    detail: 'Projets déployés & documentés',
   },
 ];
 
-export const ABOUT_CONTENT = {
-  sectionSubtitle: 'Parcours & Vision',
-  sectionTitle: 'Une formation d’ingénierie tournée vers la Data et les systèmes intelligents',
+export const ABOUT_DATA = {
+  eyebrow: 'À propos',
+  title: 'Un parcours construit sur la pratique, la rigueur technique et l’envie d’apprendre.',
   paragraphs: [
-    "Actuellement étudiante en troisième année de Licence en Ingénierie Informatique (2023 – 2026) à l'Université Assane Seck de Ziguinchor (UASZ), après un Baccalauréat scientifique obtenu avec Mention Assez Bien au Lycée Galandou Diouf de Dakar, je me passionne pour la Data Science, le Data Engineering et l'Intelligence Artificielle.",
-    "Mes projets académiques et communautaires m'ont permis de travailler concrètement sur des pipelines de données en streaming (Python, Apache Kafka, Hive, Snowflake), des modèles de Machine Learning supervisés (Scikit-learn, Random Forest) ainsi que sur des architectures logicielles N-tier et microservices (Spring Boot, Jakarta EE, React.js).",
-    "Mon objectif professionnel est de renforcer et déployer ces compétences pour concevoir des solutions informatiques intelligentes basées sur les données et l'IA, capables de répondre à des enjeux réels.",
+    "J'ai achevé ma formation de Licence 3 en Ingénierie Informatique à l'Université Assane Seck de Ziguinchor (UASZ), les résultats du dernier semestre et la délivrance officielle du diplôme restant à confirmer. En parallèle, j'ai obtenu la certification en Data Engineering du programme FORCE-N.",
+    "Ce qui m'anime au quotidien, c'est de partir d'un besoin concret — qu'il s'agisse de faciliter la logistique agricole en Casamance, d'orienter des mères en santé pédiatrique ou de structurer des flux de données — et de concevoir une réponse technique claire, testée et utilisable.",
+    "J'interviens aussi bien sur le développement frontend et backend que sur les architectures de données (pipelines, modélisation dimensionnelle, entrepôts) et le Machine Learning. Je recherche aujourd'hui un environnement exigeant et bienveillant où continuer à apprendre, contribuer activement à des projets réels et consolider mon expertise.",
   ],
-  pillars: [
+  focusAreas: [
     {
-      title: 'Data Engineering & Streaming',
+      title: 'Ingénierie des données',
       description:
-        'Conception de pipelines de données, traitement en streaming (Kafka), stockage distribué (Hive), entrepôt Snowflake, ETL et modélisation dimensionnelle.',
+        'Collecte, ingestion en flux, transformation, modélisation en étoile et stockage analytique.',
     },
     {
-      title: 'Data Science & Machine Learning',
+      title: 'Intelligence Artificielle & ML',
       description:
-        'Nettoyage, exploration et visualisation de données (Pandas, NumPy, Matplotlib) et entraînement de modèles prédictifs avec Scikit-learn.',
+        'Préparation de jeux de données, entraînement de modèles supervisés, évaluation rigoureuse et NLP.',
     },
     {
-      title: 'Développement Web, Mobile & N-tier',
+      title: 'Développement applicatif',
       description:
-        'Création d’applications complètes, API REST, architectures N-tier et microservices avec React.js, Spring Boot, Jakarta EE et Flutter.',
+        'Conception d’interfaces claires (React, TypeScript, Streamlit) et d’API backend (Spring Boot, Python).',
     },
     {
-      title: 'Leadership & Engagement IA',
+      title: 'Solutions utiles à impact',
       description:
-        "Responsable de la Section Féminine et membre de la Commission d'Organisation au sein de l'UASZ AI Community.",
+        'Attention portée aux usages réels, à la clarté fonctionnelle, aux tests et à la fiabilité.',
     },
   ],
 };
 
-export const SKILL_LEVEL_LEGEND: Record<
-  SkillProficiencyLevel,
-  { badge: string; description: string; dotColor: string }
-> = {
-  core: {
-    badge: 'Socle principal',
-    description: 'Pratique régulière sur plusieurs projets académiques et personnels',
-    dotColor: 'bg-brand-primary dark:bg-emerald-400',
-  },
-  applied: {
-    badge: 'Pratique appliquée',
-    description: 'Mis en œuvre concrètement dans des projets ciblés et travaux pratiques',
-    dotColor: 'bg-brand-secondary dark:bg-emerald-500/80',
-  },
-  exploring: {
-    badge: 'En approfondissement',
-    description: 'Technologies étudiées en formation spécialisée et projets d’exploration',
-    dotColor: 'bg-brand-orange',
-  },
-};
-
-export const SKILL_CATEGORIES: SkillCategory[] = [
+export const SKILL_GROUPS: SkillGroup[] = [
   {
-    id: 'programmation',
-    title: 'Programmation',
-    subtitle: 'Langages fondamentaux pour le traitement de données, le backend et le web',
+    id: 'developpement',
+    title: 'Développement',
+    summary: 'Conception d’applications web, d’interfaces réactives et de services backend REST.',
+    practiceNote: 'Pratique régulière en projets complets',
     iconName: 'Code2',
-    skills: [
-      {
-        name: 'Python',
-        level: 'core',
-        levelLabel: 'Socle principal',
-        context: 'Data Engineering, nettoyage, analyse de données & Machine Learning',
-      },
-      {
-        name: 'SQL',
-        level: 'core',
-        levelLabel: 'Socle principal',
-        context: 'Exploitation analytique de données, requêtes complexes & bases relationnelles',
-      },
-      {
-        name: 'Java',
-        level: 'core',
-        levelLabel: 'Socle principal',
-        context: 'Programmation orientée objet, architectures N-tier Jakarta EE & Spring Boot',
-      },
-      {
-        name: 'JavaScript',
-        level: 'applied',
-        levelLabel: 'Pratique appliquée',
-        context: 'Développement d’interfaces web interactives et composants React.js',
-      },
-      {
-        name: 'PHP',
-        level: 'applied',
-        levelLabel: 'Pratique appliquée',
-        context: 'Développement d’applications web dynamiques côté serveur',
-      },
+    items: [
+      'Python',
+      'Java',
+      'JavaScript',
+      'TypeScript',
+      'React',
+      'Spring Boot',
+      'Streamlit',
+      'API REST',
     ],
   },
   {
-    id: 'data-ia',
-    title: 'Data Engineering & Data Science',
-    subtitle: 'Pipelines de données, traitement en streaming, modélisation dimensionnelle et ML',
-    iconName: 'DatabaseZap',
-    skills: [
-      {
-        name: 'Pandas',
-        level: 'core',
-        levelLabel: 'Socle principal',
-        context: 'Nettoyage, préparation et transformation de jeux de données structurés',
-      },
-      {
-        name: 'NumPy',
-        level: 'core',
-        levelLabel: 'Socle principal',
-        context: 'Calcul scientifique et manipulation de tableaux numériques',
-      },
-      {
-        name: 'Matplotlib',
-        level: 'applied',
-        levelLabel: 'Pratique appliquée',
-        context: 'Exploration visuelle des données et analyse graphique des modèles',
-      },
-      {
-        name: 'Scikit-learn',
-        level: 'core',
-        levelLabel: 'Socle principal',
-        context: 'Entraînement et évaluation de modèles supervisés (Random Forest, R² ≈ 0,77)',
-      },
-      {
-        name: 'ETL',
-        level: 'applied',
-        levelLabel: 'Pratique appliquée',
-        context: 'Pipelines de collecte, transformation et chargement de données',
-      },
-      {
-        name: 'Modélisation dimensionnelle',
-        level: 'applied',
-        levelLabel: 'Pratique appliquée',
-        context: 'Conception de schémas analytiques pour vidéos et commentaires YouTube',
-      },
-      {
-        name: 'Apache Kafka',
-        level: 'applied',
-        levelLabel: 'Pratique appliquée',
-        context: 'Collecte et traitement de données en flux de streaming temps réel',
-      },
-      {
-        name: 'Apache Hive',
-        level: 'exploring',
-        levelLabel: 'En approfondissement',
-        context: 'Stockage et interrogation distribuée au sein de pipelines Big Data',
-      },
-      {
-        name: 'Snowflake',
-        level: 'exploring',
-        levelLabel: 'En approfondissement',
-        context: 'Entrepôt de données cloud et analyse SQL décisionnelle',
-      },
+    id: 'data-engineering',
+    title: 'Data Engineering',
+    summary: 'Ingestion, structuration et modélisation analytique de flux de données.',
+    practiceNote: 'Certification FORCE-N & projets dédiés',
+    iconName: 'Workflow',
+    items: [
+      'Apache Kafka',
+      'Hive',
+      'Snowflake',
+      'SQL',
+      'Pipelines de données',
+      'Modélisation dimensionnelle',
     ],
   },
   {
-    id: 'web-mobile',
-    title: 'Développement Web & Mobile',
-    subtitle: 'Interfaces modernes, applications mobiles et architectures distribuées / N-tier',
-    iconName: 'Layers',
-    skills: [
-      {
-        name: 'React.js',
-        level: 'applied',
-        levelLabel: 'Pratique appliquée',
-        context: 'Interfaces web modernes basées sur les composants (plateforme E-Dépôt)',
-      },
-      {
-        name: 'Spring Boot',
-        level: 'applied',
-        levelLabel: 'Pratique appliquée',
-        context: 'Conception de services backend Java et architecture microservices',
-      },
-      {
-        name: 'HTML',
-        level: 'core',
-        levelLabel: 'Socle principal',
-        context: 'Structuration sémantique et accessible des pages web',
-      },
-      {
-        name: 'CSS',
-        level: 'core',
-        levelLabel: 'Socle principal',
-        context: 'Mise en page responsive et design d’interfaces soignées',
-      },
-      {
-        name: 'API REST',
-        level: 'core',
-        levelLabel: 'Socle principal',
-        context: 'Communication client-serveur et exposition de services métiers',
-      },
-      {
-        name: 'Microservices',
-        level: 'applied',
-        levelLabel: 'Pratique appliquée',
-        context: 'Conception modulaire appliquée à la plateforme logistique E-Dépôt',
-      },
-      {
-        name: 'Flutter',
-        level: 'exploring',
-        levelLabel: 'En approfondissement',
-        context: 'Développement d’applications mobiles multiplateformes',
-      },
+    id: 'data-science-ia',
+    title: 'Data Science & IA',
+    summary: 'Exploration de données, modélisation prédictive, analyse de sentiments et interfaces ML.',
+    practiceNote: 'Projets appliqués & communautaires',
+    iconName: 'BrainCircuit',
+    items: [
+      'Pandas',
+      'NumPy',
+      'Matplotlib',
+      'Scikit-learn',
+      'Machine Learning',
+      'Random Forest',
+      'TextBlob',
+      'Gradio',
     ],
   },
   {
     id: 'bases-de-donnees',
     title: 'Bases de données',
-    subtitle: 'Modélisation relationnelle (MCD / MLD), SGBD transactionnels et NoSQL',
-    iconName: 'HardDrive',
-    skills: [
-      {
-        name: 'MySQL',
-        level: 'core',
-        levelLabel: 'Socle principal',
-        context: 'Modélisation relationnelle (MCD/MLD) et persistance pour applications Jakarta EE',
-      },
-      {
-        name: 'PostgreSQL',
-        level: 'core',
-        levelLabel: 'Socle principal',
-        context: 'Base de données relationnelle pour architectures Spring Boot & Microservices',
-      },
-      {
-        name: 'MongoDB',
-        level: 'exploring',
-        levelLabel: 'En approfondissement',
-        context: 'Bases de données orientées documents et stockage NoSQL',
-      },
-    ],
+    summary: 'Modélisation relationnelle, persistance transactionnelle et requêtage structuré.',
+    practiceNote: 'Utilisées en production locale & projets',
+    iconName: 'Database',
+    items: ['PostgreSQL', 'MySQL', 'SQLite', 'Conception de bases de données'],
   },
   {
-    id: 'outils-methodes',
-    title: 'Outils & Méthodes',
-    subtitle: 'Gestion de versions, système Linux, conteneurisation et ingénierie de projet',
+    id: 'reseaux-systemes',
+    title: 'Réseaux, systèmes et sécurité',
+    summary: 'Socle académique en administration Linux, réseaux IP et principes de sécurisation.',
+    practiceNote: 'Acquis académiques & travaux pratiques',
+    iconName: 'Network',
+    items: ['TCP/IP', 'Adressage IP', 'Routage', 'DHCP', 'DNS', 'FTP', 'Linux', 'ACL', 'OpenSSL'],
+  },
+  {
+    id: 'outils',
+    title: 'Outils',
+    summary: 'Versioning collaboratif, conteneurisation, tests unitaires et bureautique.',
+    practiceNote: 'Environnement de travail quotidien',
     iconName: 'Wrench',
-    skills: [
-      {
-        name: 'Git et GitHub',
-        level: 'core',
-        levelLabel: 'Socle principal',
-        context: 'Suivi de versions, gestion de dépôts et collaboration en équipe',
-      },
-      {
-        name: 'UML',
-        level: 'core',
-        levelLabel: 'Socle principal',
-        context: 'Conception orientée objet, modélisation MCD/MLD et architectures N-tier',
-      },
-      {
-        name: 'Méthodes Agile/Scrum',
-        level: 'applied',
-        levelLabel: 'Pratique appliquée',
-        context: 'Gestion de projet itérative, planification et diagrammes de Gantt',
-      },
-      {
-        name: 'Linux',
-        level: 'applied',
-        levelLabel: 'Pratique appliquée',
-        context: 'Environnement système, terminal et déploiement d’outils techniques',
-      },
-      {
-        name: 'Docker',
-        level: 'exploring',
-        levelLabel: 'En approfondissement',
-        context: 'Conteneurisation de services et d’environnements Data Engineering',
-      },
-    ],
+    items: ['Git', 'GitHub', 'Docker', 'unittest', 'Excel', 'Word', 'PowerPoint'],
   },
 ];
 
-export const PROJECTS_DATA: ProjectItem[] = [
+export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   {
-    id: 'pipeline-youtube-data',
-    title: 'Pipeline Data Engineering – Analyse de données YouTube',
-    shortTag: 'Data Engineering & Streaming',
-    domain: 'data-ai',
-    domainLabel: 'Data Engineering',
-    description:
-      'Conception d’un pipeline de traitement de données permettant de collecter et traiter des données provenant de YouTube en flux de streaming, de les stocker et de les analyser. Le projet comprend également une modélisation dimensionnelle et l’analyse des données relatives aux vidéos et commentaires.',
-    highlights: [
-      'Collecte et traitement de données YouTube dans un flux de streaming avec Python et Apache Kafka',
-      'Pipeline avec export CSV, stockage Hive et exploitation analytique des données avec SQL',
-      'Modélisation dimensionnelle sous Snowflake et analyse approfondie des vidéos et commentaires',
+    id: 'edepot',
+    index: '01',
+    title: 'E-Dépôt – Plateforme numérique de transport de marchandises',
+    subtitle: 'Logistique agricole & mise en relation multi-acteurs en Casamance',
+    category: 'fullstack',
+    categoryLabel: 'Développement Full-Stack',
+    shortDescription:
+      'Plateforme web complète destinée à fluidifier le transport de marchandises en Casamance en reliant producteurs agricoles, commerçants, transporteurs et destinataires.',
+    problem:
+      'En Casamance, l’acheminement des récoltes vers les marchés urbains souffre d’un manque de visibilité entre expéditeurs et transporteurs, de retours à vide coûteux et d’une insécurité lors des paiements à la livraison.',
+    solution:
+      'Une application frontend/backend structurée par rôles étanches (commerçant, camionneur, destinataire, administrateur), intégrant publication d’offres, négociation, suivi cartographique et mécanisme de séquestre en environnement Wave Sandbox.',
+    contribution:
+      'Contribution au développement frontend (React 18, TypeScript, interfaces multi-rôles et carte interactive) et backend (Spring Boot 3, sécurité JWT, API REST, persistance PostgreSQL, tests et déploiement).',
+    features: [
+      'Publication d’offres de transport et mise en relation directe entre acteurs',
+      'Gestion des propositions des transporteurs et suivi des statuts d’expédition',
+      'Authentification sécurisée (JWT) et gestion dédiée par rôle utilisateur',
+      'Intégration de fonctionnalités de paiement en environnement Wave Sandbox',
+      'Géolocalisation, suivi cartographique, tests et déploiement en ligne',
     ],
-    technologies: ['Python', 'Apache Kafka', 'CSV', 'Hive', 'SQL', 'Snowflake'],
-    keyMetric: 'Streaming • Modèle Dimensionnel',
-    architectureType: 'youtube-pipeline',
-    githubUrl: 'https://github.com/Collesyll0607/projet-4-youtube-streaming-analytics',
-    liveUrl: 'https://collesyll0607.github.io/projet-4-youtube-streaming-analytics/',
-  },
-  {
-    id: 'prediction-loyers-ml',
-    title: 'Prédiction des prix de location immobilière – UASZ AI Community',
-    shortTag: 'Machine Learning Supervisé • UASZ AI Community',
-    domain: 'data-ai',
-    domainLabel: 'Machine Learning & IA',
-    description:
-      'Développement collaboratif au sein de l’UASZ AI Community d’un modèle de Machine Learning permettant de prédire les prix de location immobilière à partir des caractéristiques des logements (traitement des données, entraînement et évaluation). Le modèle obtenu présente un coefficient de détermination R² d’environ 0,77.',
-    highlights: [
-      'Préparation, nettoyage et traitement collaboratif du jeu de données immobilières avec Python et Pandas',
-      'Entraînement et optimisation d’un modèle ensembliste Random Forest sous Scikit-learn',
-      'Évaluation des performances prédictives avec un score R² vérifié d’environ 0,77 et restitution au sein de l’UASZ AI Community',
+    technologies: [
+      'Java',
+      'Spring Boot 3',
+      'React 18',
+      'TypeScript',
+      'PostgreSQL',
+      'JWT',
+      'Docker',
+      'Wave Sandbox',
     ],
-    technologies: ['Python', 'Pandas', 'Scikit-learn', 'Random Forest'],
-    keyMetric: 'Score R² ≈ 0,77 • UASZ AI',
-    architectureType: 'ml-housing',
-    githubUrl: 'https://github.com/Collesyll0607/prediction-loyers-ml',
-    liveUrl: 'https://collesyll0607.github.io/prediction-loyers-ml/',
-  },
-  {
-    id: 'edepot-plateforme-transport',
-    title: 'E-Dépôt – Plateforme de transport de marchandises',
-    shortTag: 'Architecture Microservices & Logistique',
-    domain: 'web-software',
-    domainLabel: 'Full-Stack & Microservices',
-    description:
-      'Conception d’une plateforme destinée à faciliter la mise en relation entre commerçants, producteurs agricoles, transporteurs et destinataires pour le transport de marchandises en Casamance.',
-    highlights: [
-      'Conception d’une plateforme reliant transporteurs, commerçants, producteurs agricoles et destinataires',
-      'Participation à la conception d’une architecture backend basée sur les microservices (Spring Boot, PostgreSQL)',
-      'Développement d’une interface web moderne et réactive avec React.js',
-    ],
-    technologies: ['React.js', 'Spring Boot', 'PostgreSQL', 'Microservices'],
-    keyMetric: 'Logistique • Casamance',
-    architectureType: 'edepot-microservices',
+    keyFact: 'Full-Stack · Multi-rôles · Wave Sandbox',
+    visualType: 'edepot',
     githubUrl: 'https://github.com/Collesyll0607/e-depot-plateforme',
     liveUrl: 'https://collesyll0607.github.io/e-depot-plateforme/',
   },
   {
-    id: 'systeme-decisionnel-gestion-notes',
-    title: 'Système Décisionnel & Data Warehouse – Gestion des Notes',
-    shortTag: 'Data Warehouse, ETL & BI • EduAnalytics',
-    domain: 'data-ai',
-    domainLabel: 'Data Engineering & BI',
-    status: 'completed',
-    description:
-      'Conception et réalisation d’un système décisionnel complet (EduAnalytics) pour la gestion et l’analyse de 1 347 évaluations réparties sur 360 étudiants, intégrant modélisation MCD/MLD, base MySQL, entrepôt de données (Data Warehouse) et tableau de bord analytique interactif.',
-    highlights: [
-      'Modélisation conceptuelle et logique complète (MCD / MLD) et structuration Data Warehouse',
-      'Pipeline ETL automatisé en Python combinant sources relationnelles (MySQL) et jeux de données analytiques',
-      'Tableau de bord interactif (filtres multi-critères, KPIs, moyennes par filière et classement pondéré)',
+    id: 'mamacare-ia',
+    index: '02',
+    title: 'MamaCare IA – Prévention et orientation en santé maternelle et infantile',
+    subtitle: 'Accompagnement santé (0–5 ans) adapté au contexte sénégalais',
+    category: 'data-ia',
+    categoryLabel: 'IA & Santé Numérique',
+    shortDescription:
+      'Solution numérique de prévention, de suivi et d’orientation en santé maternelle et pédiatrique pour les enfants de 0 à 5 ans, accessible en plusieurs langues locales sénégalaises.',
+    problem:
+      'De nombreuses familles rencontrent des difficultés pour suivre le calendrier vaccinal PEV, interpréter les repères de croissance ou accéder rapidement à une orientation fiable dans leur langue.',
+    solution:
+      'Une application web Streamlit structurée en modules cohérents : gestion des profils enfants, suivi vaccinal PEV du Sénégal avec export PDF, triage et orientation selon le protocole OMS/PCIME, suivi nutritionnel avec courbes de croissance et assistant IA.',
+    contribution:
+      'Contribution au développement frontend et backend, notamment sur le module de suivi vaccinal PEV du Sénégal, la structuration des données, les tests fonctionnels et l’amélioration continue de l’application.',
+    features: [
+      'Gestion centralisée des profils enfants et persistance MySQL / SQLite',
+      'Suivi vaccinal calé sur le PEV du Sénégal avec génération de fiches PDF (ReportLab)',
+      'Triage des symptômes à priorité stricte et orientation vers les structures de santé',
+      'Suivi nutritionnel et tracé des courbes de croissance OMS (NumPy, Matplotlib)',
+      'Assistant conversationnel multilingue (Gemini API), tests fonctionnels et déploiement',
     ],
-    technologies: ['Python', 'SQL', 'MySQL', 'Data Warehouse', 'ETL', 'Streamlit'],
-    keyMetric: '360 Étudiants • 1 347 Notes',
-    architectureType: 'notes-bi-dw',
+    technologies: [
+      'Python',
+      'Streamlit',
+      'MySQL / SQLite',
+      'NumPy',
+      'Matplotlib',
+      'ReportLab',
+      'Gemini API',
+      'Docker',
+    ],
+    keyFact: 'Prévention & Orientation · 0–5 ans',
+    ethicalNote:
+      'Cadre éthique : MamaCare IA est un outil d’information, de prévention et d’orientation. Il ne pose aucun diagnostic médical et ne remplace en aucun cas un professionnel de santé.',
+    visualType: 'mamacare',
+    githubUrl: 'https://github.com/Mamadoulaminecissoko/Projet_Innovations_Technologiques',
+    liveUrl: 'https://projetinnovationstechnologiques-2g5f7dp9zdzzsxqbasd2y3.streamlit.app/',
+  },
+  {
+    id: 'youtube-pipeline',
+    index: '03',
+    title: 'Pipeline Data Engineering – Analyse des données YouTube',
+    subtitle: 'Ingestion temps réel, modélisation en étoile & analyse de sentiments',
+    category: 'data-ia',
+    categoryLabel: 'Data Engineering',
+    shortDescription:
+      'Pipeline complet permettant de collecter, ingérer en flux, structurer en entrepôt analytique et analyser les vidéos et commentaires issus de l’API YouTube.',
+    problem:
+      'Les données brutes d’interactions YouTube (vidéos, chaînes, commentaires textuels) sont hétérogènes et volumineuses : elles nécessitent un pipeline structuré pour devenir exploitables en analyse décisionnelle.',
+    solution:
+      'Mise en place d’une architecture de données combinant collecte Python via l’API YouTube, ingestion en flux avec Apache Kafka, traitement et stockage dans Hive, modélisation dimensionnelle en schéma en étoile sous Snowflake et classification des sentiments avec TextBlob.',
+    contribution:
+      'Conception de l’architecture complète du pipeline, scripts d’ingestion Kafka, tables Hive, modélisation du schéma en étoile Snowflake (tables de faits et dimensions), analyse de sentiments et tests unitaires.',
+    features: [
+      'Collecte automatisée des métadonnées vidéos et commentaires via l’API YouTube',
+      'Ingestion des flux de données en temps réel avec Apache Kafka (Docker)',
+      'Traitement distribué et stockage intermédiaire avec Apache Hive',
+      'Modélisation dimensionnelle en schéma en étoile dans Snowflake (SQL)',
+      'Classification des sentiments des commentaires : positif, négatif et neutre (TextBlob)',
+    ],
+    technologies: ['Python', 'Apache Kafka', 'Hive', 'SQL', 'Snowflake', 'TextBlob'],
+    keyFact: 'Schéma en étoile · Kafka → Hive & Snowflake',
+    visualType: 'youtube-pipeline',
+    githubUrl: 'https://github.com/Collesyll0607/projet-4-youtube-streaming-analytics',
+    liveUrl: 'https://collesyll0607.github.io/projet-4-youtube-streaming-analytics/',
+  },
+  {
+    id: 'prediction-loyers',
+    index: '04',
+    title: 'Prédiction des loyers immobiliers avec Machine Learning',
+    subtitle: 'Régression supervisée Random Forest & interface interactive Gradio',
+    category: 'data-ia',
+    categoryLabel: 'Machine Learning',
+    shortDescription:
+      'Modèle de Machine Learning supervisé estimant les prix de location immobilière à partir des caractéristiques des logements, accompagné d’une interface interactive de prédiction.',
+    problem:
+      'Estimer un loyer cohérent à partir de critères multiples (surface, nombre de pièces, localisation, équipements) reste difficile sans outillage statistique structuré.',
+    solution:
+      'Construction d’un pipeline complet en Python : nettoyage et préparation du jeu de données, entraînement et validation d’un modèle Random Forest Regressor sous Scikit-learn, puis exposition du modèle via une interface interactive Gradio.',
+    contribution:
+      'Préparation et nettoyage des données avec Pandas, entraînement et évaluation statistique du modèle Random Forest, création de l’interface Gradio et rédaction des tests du pipeline.',
+    features: [
+      'Nettoyage, encodage et préparation du jeu de données immobilières avec Pandas',
+      'Entraînement supervisé et réglage d’un modèle Random Forest (Scikit-learn)',
+      'Évaluation rigoureuse sur jeu de test : coefficient de détermination R² ≈ 0,767',
+      'Interface interactive réalisée avec Gradio pour tester des estimations en direct',
+      'Code structuré et vérifié par tests unitaires automatisés',
+    ],
+    technologies: ['Python', 'Pandas', 'Scikit-learn', 'Random Forest', 'Gradio'],
+    keyFact: 'Random Forest · R² ≈ 0,767',
+    visualType: 'ml-housing',
+    githubUrl: 'https://github.com/Collesyll0607/prediction-loyers-ml',
+    liveUrl: 'https://collesyll0607.github.io/prediction-loyers-ml/',
+  },
+];
+
+export const SECONDARY_PROJECTS: SecondaryProject[] = [
+  {
+    id: 'eduanalytics-notes',
+    title: 'EduAnalytics – Système Décisionnel & Data Warehouse',
+    category: 'Data Warehouse & BI',
+    description:
+      'Modélisation MCD/MLD, pipeline ETL Python, base MySQL et tableau de bord analytique couvrant 360 étudiants et 1 347 évaluations.',
+    technologies: ['Python', 'MySQL', 'ETL', 'Data Warehouse', 'Streamlit'],
     githubUrl: 'https://github.com/Collesyll0607/projet-global-gestion-notes',
     liveUrl: 'https://collesyll0607.github.io/projet-global-gestion-notes/',
   },
   {
-    id: 'app-mobile-tourisme-uasz',
-    title: 'Application Mobile & Microservices – Réservation de Visites Touristiques',
-    shortTag: 'Projet de Mémoire L3 • Flutter & Spring Boot',
-    domain: 'web-software',
-    domainLabel: 'Mobile & Microservices',
-    status: 'completed',
+    id: 'tourisme-mobile',
+    title: 'Réservation de Visites Touristiques (Mémoire L3)',
+    category: 'Mobile & API REST',
     description:
-      'Projet de mémoire de Licence 3 Ingénierie Informatique (UASZ) : conception et développement d’une application mobile multiplateforme en Flutter/Dart connectée à une architecture backend Spring Boot & MySQL pour la découverte du patrimoine et la réservation de visites et circuits touristiques.',
-    highlights: [
-      'Application mobile complète en Flutter / Dart : catalogue des sites touristiques, réservation de créneaux et suivi des visites',
-      'Backend API REST Spring Boot & MySQL dédié à la gestion des circuits, guides, utilisateurs et réservations',
-      'Projet de mémoire de Licence 3 réalisé en binôme sous la direction du Dr. Lamine FATY (UASZ)',
-    ],
-    technologies: ['Flutter', 'Dart', 'Spring Boot', 'Microservices', 'API REST', 'MySQL'],
-    keyMetric: 'Mémoire L3 • Flutter & REST',
-    architectureType: 'tourism-mobile',
+      'Application mobile multiplateforme Flutter/Dart connectée à un backend Spring Boot et MySQL pour la découverte du patrimoine et la réservation de circuits.',
+    technologies: ['Flutter', 'Dart', 'Spring Boot', 'API REST', 'MySQL'],
     githubUrl: 'https://github.com/Collesyll0607/App_mobile_reservation_visites_touristiques',
   },
   {
-    id: 'mamacare-ia-sante',
-    title: 'MamaCare IA – Plateforme Intelligente Santé Maternelle & Pédiatrie',
-    shortTag: 'Innovation Technologique L3 • IA & Santé (0–5 ans)',
-    domain: 'data-ai',
-    domainLabel: 'IA & Santé',
-    status: 'completed',
+    id: 'gestion-universitaire',
+    title: 'Application de Gestion Universitaire N-Tier',
+    category: 'Architecture 3 couches',
     description:
-      'Plateforme web et mobile en Python / Streamlit dédiée à la santé maternelle et pédiatrique au Sénégal (Français, Wolof, Pulaar, Sérère) : carnet vaccinal PEV avec export PDF, triage OMS/PCIME, suivi nutritionnel OMS, bibliothèque audio et assistant IA multilingue.',
-    highlights: [
-      'Développement du module Carnet de Santé & Calendrier Vaccinal PEV du Sénégal (suivi des doses, alertes et export PDF ReportLab)',
-      'Intégration collaborative avec l’Assistant IA multilingue (4 langues + vocal), le triage OMS/PCIME et les courbes de croissance OMS',
-      'Architecture hybride MySQL 8 / SQLite, Docker Compose et suite de 7 tests automatisés — déployée en ligne sur Streamlit Cloud',
-    ],
-    technologies: ['Python', 'Streamlit', 'MySQL / SQLite', 'Docker', 'IA Appliquée'],
-    keyMetric: 'IA Santé • 4 Langues & PEV',
-    architectureType: 'mamacare-ai',
-    githubUrl:
-      'https://github.com/Mamadoulaminecissoko/Projet_Innovations_Technologiques',
-    liveUrl: 'https://projetinnovationstechnologiques-2g5f7dp9zdzzsxqbasd2y3.streamlit.app/',
-  },
-  {
-    id: 'gestion-universitaire-jee',
-    title: 'Application de gestion universitaire',
-    shortTag: 'Architecture N-tier (3 Couches) & Jakarta EE',
-    domain: 'web-software',
-    domainLabel: 'Ingénierie Logicielle',
-    description:
-      'Développement d’une application de gestion universitaire basée sur une architecture trois couches permettant de gérer les étudiants, les cours et les notes.',
-    highlights: [
-      'Architecture N-tier en trois couches garantissant la séparation des responsabilités',
-      'Gestion complète des étudiants, des cours et des notes avec gestion des sessions HTTP (Servlets)',
-      'Persistance relationnelle sous MySQL et déploiement sur serveur Apache Tomcat',
-    ],
-    technologies: ['Java', 'Jakarta EE', 'Servlets', 'MySQL', 'Apache Tomcat'],
-    keyMetric: 'Architecture 3 Couches',
-    architectureType: 'university-3tier',
+      'Application Java / Jakarta EE (Servlets, Apache Tomcat, MySQL) dédiée à la gestion des étudiants, cours et notes selon une séparation stricte en trois couches.',
+    technologies: ['Java', 'Jakarta EE', 'Servlets', 'MySQL', 'Tomcat'],
     githubUrl: 'https://github.com/Collesyll0607/gestion-universitaire-jee',
     liveUrl: 'https://collesyll0607.github.io/gestion-universitaire-jee/',
-  },
-];
-
-export const EXPERIENCES_DATA: ExperienceItem[] = [
-  {
-    id: 'uasz-ai-community-leadership',
-    role: "Responsable de la Section Féminine / Commission d'Organisation",
-    organization: 'UASZ AI Community',
-    location: 'Université Assane Seck de Ziguinchor, Sénégal',
-    period: 'Engagement associatif & technologique',
-    description:
-      "Participation à l'organisation d'activités autour de l'intelligence artificielle, à la sensibilisation aux technologies numériques, à la mobilisation des participants et aux initiatives collaboratives de la communauté.",
-    missions: [
-      "Organisation d'événements autour de l'Intelligence Artificielle et animation d'ateliers de sensibilisation aux technologies numériques.",
-      'Mobilisation, accompagnement et coordination des participantes au sein de la Section Féminine.',
-      "Contribution active aux initiatives collaboratives et aux projets autour de l'innovation technologique.",
-    ],
-    skillsDeveloped: [
-      'Travail en équipe',
-      'Organisation',
-      'Communication',
-      'Leadership',
-      'Collaboration autour de projets technologiques',
-    ],
   },
 ];
 
 export const EDUCATION_DATA: EducationItem[] = [
   {
     id: 'licence-3-uasz',
-    title: 'Licence 3 – Ingénierie Informatique',
+    title: 'Licence 3 Ingénierie Informatique',
     institution: 'Université Assane Seck de Ziguinchor (UASZ)',
     location: 'Ziguinchor, Sénégal',
     period: '2023 – 2026',
-    status: '2023 – 2026 • En cours',
-    statusType: 'in-progress',
+    statusLabel: 'Formation achevée · Résultats finaux et diplôme à confirmer',
+    statusTone: 'awaiting-confirmation',
     description:
-      "Formation universitaire en ingénierie informatique couvrant l'algorithmique, la programmation (Python, Java), les bases de données (SQL, MCD/MLD), le génie logiciel (UML, architectures N-tier & microservices) et l'analyse de données.",
-    focusAreas: [
-      'Programmation Python & Java',
-      'Bases de données SQL (MCD / MLD)',
-      'Développement Web, Mobile & N-tier',
-      'Génie Logiciel, UML & Agile/Scrum',
-      'Data Science & Machine Learning',
+      'Formation universitaire complète couvrant l’ingénierie logicielle, les bases de données, les réseaux et systèmes, l’algorithmique, le développement web/mobile et la science des données. Les enseignements sont achevés ; les résultats du dernier semestre et la délivrance officielle du diplôme restent en attente de confirmation.',
+    details: [
+      'Génie logiciel, UML & architectures N-tier / microservices',
+      'Bases de données relationnelles (SQL, MCD/MLD)',
+      'Développement Python, Java, React & Spring Boot',
+      'Réseaux TCP/IP, administration Linux & sécurité',
     ],
   },
   {
-    id: 'formation-data-engineering-forcen',
-    title: 'Certification Data Engineering – Forcen',
-    institution: 'Programme Forcen',
+    id: 'certif-force-n',
+    title: 'Certification Data Engineering',
+    institution: 'Programme FORCE-N',
     location: 'Sénégal',
-    status: 'Formation terminée • Certificat en attente de réception',
-    statusType: 'completed-pending-cert',
+    period: '2026',
+    statusLabel: 'Certification obtenue',
+    statusTone: 'obtained',
     description:
-      "Formation spécialisée centrée sur la conception de pipelines de données, le traitement de flux en streaming, l'intégration ETL, la modélisation dimensionnelle et l'exploitation d'entrepôts de données.",
-    focusAreas: [
-      'Pipelines ETL & Python',
-      'Streaming (Apache Kafka)',
-      'Apache Hive',
-      'Snowflake & SQL Analytique',
-      'Modélisation dimensionnelle',
+      'Parcours spécialisé et certifiant axé sur la conception de pipelines de données de bout en bout, l’ingestion en streaming, le stockage distribué, la modélisation dimensionnelle et l’exploitation d’entrepôts cloud.',
+    details: [
+      'Pipelines ETL & automatisation en Python',
+      'Streaming temps réel avec Apache Kafka',
+      'Stockage analytique Apache Hive & Snowflake',
+      'Modélisation dimensionnelle & schéma en étoile',
     ],
-  },
-  {
-    id: 'baccalaureat-scientifique-dakar',
-    title: 'Baccalauréat Scientifique – Mention Assez Bien',
-    institution: 'Lycée Galandou Diouf',
-    location: 'Dakar, Sénégal',
-    period: '2022 – 2023',
-    status: '2022 – 2023 • Obtenu (Mention Assez Bien)',
-    statusType: 'completed',
-    description:
-      "Diplôme de fin d'études secondaires générales scientifiques obtenu avec la Mention Assez Bien à Dakar.",
-    focusAreas: [
-      'Mathématiques',
-      'Sciences Physiques',
-      'Raisonnement analytique & scientifique',
-    ],
+    // Déposez votre PDF dans public/certificat-force-n.pdf et renseignez './certificat-force-n.pdf' pour activer l'aperçu
+    certificateUrl: '',
   },
 ];
+
+export const ENGAGEMENT_DATA: EngagementItem = {
+  id: 'uasz-ai-community',
+  role: 'Responsable de la Section Féminine',
+  organization: 'UASZ AI Community',
+  period: '2026 – aujourd’hui',
+  location: 'Université Assane Seck de Ziguinchor, Sénégal',
+  summary:
+    'Engagement actif au sein de la communauté universitaire dédiée à l’Intelligence Artificielle pour encourager l’inclusion, structurer des actions collectives et favoriser l’accès des jeunes filles aux métiers du numérique et de la Data.',
+  missions: [
+    'Coordination de la commission et suivi de la feuille de route de la section féminine',
+    'Organisation d’activités, d’ateliers pratiques et de sessions de partage autour de la Tech',
+    'Participation active aux événements universitaires autour du numérique et de l’Intelligence Artificielle',
+    'Promotion de la participation des femmes et des jeunes filles dans les filières scientifiques et numériques',
+  ],
+};

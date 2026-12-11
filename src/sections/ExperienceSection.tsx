@@ -1,191 +1,185 @@
 import React from 'react';
 import {
   Award,
-  BookOpen,
+  Check,
   CheckCircle2,
   Clock,
+  ExternalLink,
   GraduationCap,
   MapPin,
-  Sparkles,
   Users,
 } from 'lucide-react';
-import { EDUCATION_DATA, EXPERIENCES_DATA } from '../data/portfolioData';
+import { EDUCATION_DATA, ENGAGEMENT_DATA } from '../data/portfolioData';
 import { SectionHeading } from '../components/SectionHeading';
+import { RevealOnScroll } from '../components/RevealOnScroll';
 
 export const ExperienceSection: React.FC = () => {
   return (
-    <section id="experiences" className="py-20 sm:py-28 bg-brand-cream dark:bg-brand-darkBg">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
-        {/* SOUS-SECTION F : ENGAGEMENT & EXPÉRIENCES */}
-        <div>
+    <>
+      {/* SECTION 04 : FORMATION & CERTIFICATIONS */}
+      <section
+        id="formation"
+        className="py-20 sm:py-28 bg-canvas dark:bg-dark-canvas border-b border-hairline dark:border-dark-border"
+      >
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
           <SectionHeading
-            badge="Engagement Communautaire & Leadership"
-            title="Implication au sein de l’écosystème Intelligence Artificielle"
-            subtitle="Au-delà de la technique, je m’investis activement pour promouvoir le partage de connaissances, l’inclusion des femmes dans la Tech et la réussite de projets collectifs."
+            index="04"
+            eyebrow="Formation & Certifications"
+            title="Un socle académique en ingénierie complété par une spécialisation Data"
+            subtitle="Parcours universitaire en Ingénierie Informatique et certification spécialisée en Data Engineering."
           />
 
-          <div className="space-y-6">
-            {EXPERIENCES_DATA.map((exp) => (
-              <div
-                key={exp.id}
-                className="rounded-2xl bg-brand-white dark:bg-brand-darkSurface border border-brand-primary/15 dark:border-brand-darkBorder p-6 sm:p-9 shadow-soft"
-              >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                  {/* Colonne Gauche : Rôle & Organisation */}
-                  <div className="lg:col-span-5 space-y-4">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-brand-orange/15 text-brand-charcoal dark:text-brand-orange border border-brand-orange/30">
-                      <Users className="w-3.5 h-3.5 text-brand-orange" />
-                      <span>{exp.period}</span>
-                    </div>
-
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {EDUCATION_DATA.map((edu, idx) => {
+              const isObtained = edu.statusTone === 'obtained';
+              return (
+                <RevealOnScroll key={edu.id} delayMs={idx * 90} className="flex">
+                  <article className="w-full rounded-xl bg-surface dark:bg-dark-surface border border-hairline dark:border-dark-border p-6 sm:p-8 flex flex-col justify-between hover:border-forest/30 dark:hover:border-emerald-500/35 transition-colors">
                     <div>
-                      <h3 className="text-xl sm:text-2xl font-extrabold text-brand-charcoal dark:text-brand-cream leading-snug">
-                        {exp.role}
-                      </h3>
-                      <p className="mt-1 text-base font-bold text-brand-primary dark:text-emerald-400">
-                        {exp.organization}
-                      </p>
-                      <p className="mt-1 text-xs text-brand-charcoal/70 dark:text-brand-cream/70 inline-flex items-center gap-1.5">
-                        <MapPin className="w-3.5 h-3.5 text-brand-orange shrink-0" />
-                        <span>{exp.location}</span>
-                      </p>
-                    </div>
+                      <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                        <div className="w-10 h-10 rounded-lg bg-forest-muted dark:bg-dark-canvas text-forest dark:text-emerald-400 flex items-center justify-center border border-forest/10 dark:border-dark-border">
+                          {isObtained ? (
+                            <Award className="w-5 h-5" />
+                          ) : (
+                            <GraduationCap className="w-5 h-5" />
+                          )}
+                        </div>
 
-                    {/* Compétences humaines et transversales développées */}
-                    <div className="pt-4 border-t border-brand-primary/10 dark:border-brand-darkBorder">
-                      <p className="font-mono text-xs font-bold uppercase tracking-wider text-brand-secondary dark:text-emerald-400 mb-3">
-                        Compétences développées
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {exp.skillsDeveloped.map((skill) => (
-                          <span
-                            key={skill}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-brand-primary text-brand-cream dark:bg-brand-secondary"
-                          >
-                            <Sparkles className="w-3 h-3 text-brand-orange shrink-0" />
-                            <span>{skill}</span>
-                          </span>
-                        ))}
+                        <span className="font-mono text-xs font-semibold text-ink-muted dark:text-dark-muted">
+                          {edu.period}
+                        </span>
                       </div>
-                    </div>
-                  </div>
 
-                  {/* Colonne Droite : Description & Missions */}
-                  <div className="lg:col-span-7 space-y-5">
-                    <div className="p-4 sm:p-5 rounded-xl bg-brand-cream/80 dark:bg-brand-darkBg/80 border border-brand-primary/10 dark:border-brand-darkBorder">
-                      <p className="text-sm sm:text-base text-brand-charcoal/90 dark:text-brand-cream/90 leading-relaxed font-medium">
-                        {exp.description}
+                      <h3 className="font-display text-xl font-extrabold text-ink dark:text-dark-ink">
+                        {edu.title}
+                      </h3>
+                      <p className="mt-1 text-sm font-semibold text-forest-secondary dark:text-emerald-400">
+                        {edu.institution}
+                      </p>
+                      <p className="mt-1 text-xs text-ink-muted dark:text-dark-muted inline-flex items-center gap-1">
+                        <MapPin className="w-3.5 h-3.5" />
+                        <span>{edu.location}</span>
+                      </p>
+
+                      {/* Statut clair et honnête */}
+                      <div className="mt-4">
+                        <span
+                          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium border ${
+                            isObtained
+                              ? 'bg-forest-muted text-forest dark:bg-emerald-950/60 dark:text-emerald-300 border-forest/20 dark:border-emerald-800'
+                              : 'bg-canvas text-ink-secondary dark:bg-dark-canvas dark:text-dark-secondary border-hairline dark:border-dark-border'
+                          }`}
+                        >
+                          {isObtained ? (
+                            <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                          ) : (
+                            <Clock className="w-3.5 h-3.5 shrink-0" />
+                          )}
+                          <span>{edu.statusLabel}</span>
+                        </span>
+                      </div>
+
+                      <p className="mt-4 text-sm text-ink-secondary dark:text-dark-secondary leading-relaxed">
+                        {edu.description}
                       </p>
                     </div>
 
-                    <div className="space-y-3">
-                      <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-brand-charcoal/70 dark:text-brand-cream/70">
-                        Actions &amp; Responsabilités clés
-                      </h4>
-                      <ul className="space-y-2.5">
-                        {exp.missions.map((mission) => (
+                    <div className="mt-6 pt-5 border-t border-hairline dark:border-dark-border space-y-4">
+                      <ul className="space-y-2">
+                        {edu.details.map((detail) => (
                           <li
-                            key={mission}
-                            className="flex items-start gap-3 text-sm text-brand-charcoal/85 dark:text-brand-cream/85 leading-relaxed"
+                            key={detail}
+                            className="flex items-start gap-2 text-xs sm:text-sm text-ink-secondary dark:text-dark-secondary"
                           >
-                            <CheckCircle2 className="w-4 h-4 text-brand-secondary dark:text-emerald-400 shrink-0 mt-1" />
-                            <span>{mission}</span>
+                            <Check className="w-4 h-4 text-forest-secondary dark:text-emerald-400 shrink-0 mt-0.5" />
+                            <span>{detail}</span>
                           </li>
                         ))}
                       </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
 
-        {/* SOUS-SECTION G : FORMATION ET CERTIFICATIONS */}
-        <div id="formations" className="scroll-mt-24">
-          <SectionHeading
-            badge="Cursus Académique & Spécialisation"
-            title="Formation et parcours certifiant"
-            subtitle="Un socle universitaire solide en ingénierie informatique complété par une spécialisation ciblée en ingénierie des données."
-          />
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {EDUCATION_DATA.map((edu) => {
-              const isPendingCert = edu.statusType === 'completed-pending-cert';
-              const isCompleted = edu.statusType === 'completed';
-              return (
-                <div
-                  key={edu.id}
-                  className="flex flex-col justify-between rounded-2xl bg-brand-white dark:bg-brand-darkSurface border border-brand-primary/15 dark:border-brand-darkBorder p-6 sm:p-7 shadow-soft"
-                >
-                  <div>
-                    {/* En-tête : Icône + Statut vérifiable */}
-                    <div className="flex flex-wrap items-center justify-between gap-2.5 mb-5">
-                      <div className="w-11 h-11 rounded-2xl bg-brand-primary text-brand-cream flex items-center justify-center shadow-sm shrink-0">
-                        {isPendingCert ? (
-                          <Award className="w-5 h-5 text-brand-orange" />
-                        ) : (
-                          <GraduationCap className="w-5 h-5 text-brand-orange" />
-                        )}
-                      </div>
-
-                      <span
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold border ${
-                          isPendingCert
-                            ? 'bg-brand-orange/15 text-brand-charcoal dark:text-brand-orange border-brand-orange/35'
-                            : isCompleted
-                            ? 'bg-brand-secondary/15 text-brand-secondary dark:text-emerald-300 border-brand-secondary/30'
-                            : 'bg-brand-primary/10 text-brand-primary dark:bg-emerald-500/20 dark:text-emerald-300 border-brand-primary/20'
-                        }`}
-                      >
-                        {isCompleted ? (
-                          <CheckCircle2 className="w-3.5 h-3.5 text-brand-secondary dark:text-emerald-400 shrink-0" />
-                        ) : (
-                          <Clock className="w-3.5 h-3.5 text-brand-orange shrink-0" />
-                        )}
-                        <span>{edu.status}</span>
-                      </span>
-                    </div>
-
-                    <h3 className="text-lg sm:text-xl font-extrabold text-brand-charcoal dark:text-brand-cream leading-snug">
-                      {edu.title}
-                    </h3>
-                    <p className="mt-1 text-sm font-bold text-brand-secondary dark:text-emerald-400">
-                      {edu.institution}
-                    </p>
-                    <p className="mt-1 text-xs text-brand-charcoal/65 dark:text-brand-cream/65 inline-flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5 text-brand-orange" />
-                      <span>{edu.location}</span>
-                    </p>
-
-                    <p className="mt-4 text-sm text-brand-charcoal/80 dark:text-brand-cream/80 leading-relaxed">
-                      {edu.description}
-                    </p>
-                  </div>
-
-                  {/* Modules / Domaines étudiés */}
-                  <div className="mt-6 pt-4 border-t border-brand-primary/10 dark:border-brand-darkBorder">
-                    <div className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-brand-charcoal/65 dark:text-brand-cream/65 mb-2.5">
-                      <BookOpen className="w-3.5 h-3.5 text-brand-orange" />
-                      <span>Enseignements &amp; Modules clés</span>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {edu.focusAreas.map((area) => (
-                        <span
-                          key={area}
-                          className="px-2.5 py-1 rounded-lg text-xs font-medium bg-brand-cream dark:bg-brand-darkBg text-brand-charcoal dark:text-brand-cream border border-brand-primary/12 dark:border-brand-darkBorder"
+                      {edu.certificateUrl && (
+                        <a
+                          href={edu.certificateUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-forest dark:text-emerald-400 hover:underline pt-1"
                         >
-                          {area}
-                        </span>
-                      ))}
+                          <span>Consulter le certificat (PDF)</span>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      )}
                     </div>
-                  </div>
-                </div>
+                  </article>
+                </RevealOnScroll>
               );
             })}
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* SECTION 05 : ENGAGEMENT & RESPONSABILITÉS */}
+      <section
+        id="engagement"
+        className="py-20 sm:py-28 bg-surface dark:bg-dark-surface border-b border-hairline dark:border-dark-border"
+      >
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+          <SectionHeading
+            index="05"
+            eyebrow="Engagement & Responsabilités"
+            title="Leadership communautaire et promotion de l’inclusion dans la Tech"
+          />
+
+          <RevealOnScroll>
+            <div className="rounded-2xl bg-canvas dark:bg-dark-canvas border border-hairline dark:border-dark-border p-6 sm:p-10">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                {/* Colonne Rôle */}
+                <div className="lg:col-span-5 space-y-4">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono font-medium bg-surface dark:bg-dark-surface text-forest dark:text-emerald-400 border border-hairline dark:border-dark-border">
+                    <Users className="w-3.5 h-3.5" />
+                    <span>{ENGAGEMENT_DATA.period}</span>
+                  </div>
+
+                  <div>
+                    <h3 className="font-display text-2xl font-extrabold text-ink dark:text-dark-ink">
+                      {ENGAGEMENT_DATA.role}
+                    </h3>
+                    <p className="mt-1 text-base font-bold text-forest-secondary dark:text-emerald-400">
+                      {ENGAGEMENT_DATA.organization}
+                    </p>
+                    <p className="mt-1.5 text-xs text-ink-muted dark:text-dark-muted inline-flex items-center gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 shrink-0" />
+                      <span>{ENGAGEMENT_DATA.location}</span>
+                    </p>
+                  </div>
+
+                  <p className="text-sm text-ink-secondary dark:text-dark-secondary leading-relaxed pt-2">
+                    {ENGAGEMENT_DATA.summary}
+                  </p>
+                </div>
+
+                {/* Colonne Missions */}
+                <div className="lg:col-span-7 lg:border-l lg:border-hairline dark:lg:border-dark-border lg:pl-10 space-y-4">
+                  <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted dark:text-dark-muted">
+                    Missions principales
+                  </p>
+
+                  <ul className="space-y-3.5">
+                    {ENGAGEMENT_DATA.missions.map((mission) => (
+                      <li
+                        key={mission}
+                        className="flex items-start gap-3 p-4 rounded-xl bg-surface dark:bg-dark-surface border border-hairline dark:border-dark-border text-sm text-ink dark:text-dark-ink leading-relaxed"
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-forest-secondary dark:text-emerald-400 shrink-0 mt-0.5" />
+                        <span>{mission}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </RevealOnScroll>
+        </div>
+      </section>
+    </>
   );
 };

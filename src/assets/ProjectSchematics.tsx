@@ -1,63 +1,248 @@
 import React from 'react';
-import { ProjectItem } from '../data/portfolioData';
+import { FlagshipProject } from '../data/portfolioData';
 
-interface ProjectSchematicProps {
-  type: ProjectItem['architectureType'];
+interface ProjectVisualProps {
+  type: FlagshipProject['visualType'];
 }
 
-export const ProjectSchematic: React.FC<ProjectSchematicProps> = ({ type }) => {
+/**
+ * Schémas d'architecture éditoriaux sur-mesure (palette sobre : #123B2A, #236B4A, #F8F7F2, #E6E8E1).
+ * Chaque visuel illustre fidèlement l'architecture technique réelle du projet sans surcharge graphique.
+ */
+export const ProjectVisual: React.FC<ProjectVisualProps> = ({ type }) => {
   switch (type) {
-    case 'youtube-pipeline':
+    case 'edepot':
       return (
         <svg
-          className="w-full h-36"
-          viewBox="0 0 400 130"
+          className="w-full h-full"
+          viewBox="0 0 460 220"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           role="img"
-          aria-label="Architecture du pipeline Data Engineering YouTube : Python, Kafka, Hive et Snowflake"
+          aria-label="Schéma d'architecture E-Dépôt : React 18 TypeScript, Spring Boot 3 JWT, PostgreSQL et Wave Sandbox"
         >
-          {/* Flux connecteurs */}
+          <rect width="460" height="220" rx="12" fill="#F8F7F2" />
+          {/* Lignes de flux */}
           <path
-            d="M84 65 H138 M204 65 H258 M312 65 H342"
-            stroke="#E88945"
-            strokeWidth="2"
+            d="M144 110 H178 M290 82 L322 66 M290 138 L322 154"
+            stroke="#236B4A"
+            strokeWidth="1.6"
             className="animate-data-flow"
           />
-          {/* Source YouTube + Python */}
-          <rect x="16" y="37" width="68" height="56" rx="10" fill="#123B2A" stroke="#236B4A" strokeWidth="1.5" />
-          <text x="50" y="61" textAnchor="middle" fill="#F8F7F2" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-            YOUTUBE
+
+          {/* Label haut */}
+          <text x="24" y="28" fill="#525B54" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="600">
+            ARCHITECTURE FULL-STACK · CASAMANCE
           </text>
-          <text x="50" y="77" textAnchor="middle" fill="#E88945" fontSize="9" fontFamily="JetBrains Mono, monospace">
-            Python API
+          <line x1="24" y1="38" x2="436" y2="38" stroke="#E6E8E1" strokeWidth="1" />
+
+          {/* Frontend React */}
+          <rect x="24" y="68" width="120" height="84" rx="10" fill="#FFFFFF" stroke="#E6E8E1" strokeWidth="1.5" />
+          <rect x="24" y="68" width="120" height="22" rx="10" fill="#123B2A" />
+          <rect x="24" y="80" width="120" height="10" fill="#123B2A" />
+          <text x="84" y="83" textAnchor="middle" fill="#FFFFFF" fontSize="9" fontFamily="JetBrains Mono, monospace" fontWeight="600">
+            FRONTEND
+          </text>
+          <text x="84" y="112" textAnchor="middle" fill="#202820" fontSize="11" fontFamily="Manrope, sans-serif" fontWeight="800">
+            React 18 · TS
+          </text>
+          <text x="84" y="130" textAnchor="middle" fill="#525B54" fontSize="9" fontFamily="Inter, sans-serif">
+            4 Rôles &amp; Carte GPS
           </text>
 
-          {/* Kafka Stream & CSV */}
-          <rect x="136" y="37" width="68" height="56" rx="10" fill="#123B2A" stroke="#E88945" strokeWidth="1.5" />
-          <text x="170" y="61" textAnchor="middle" fill="#F8F7F2" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-            KAFKA
+          {/* Backend Spring Boot */}
+          <rect x="178" y="62" width="112" height="96" rx="10" fill="#123B2A" />
+          <text x="234" y="88" textAnchor="middle" fill="#A9D3BE" fontSize="8.5" fontFamily="JetBrains Mono, monospace" fontWeight="600">
+            API REST · JWT
           </text>
-          <text x="170" y="77" textAnchor="middle" fill="#F8F7F2" fillOpacity="0.75" fontSize="9" fontFamily="JetBrains Mono, monospace">
-            Flux & CSV
+          <text x="234" y="111" textAnchor="middle" fill="#FFFFFF" fontSize="11.5" fontFamily="Manrope, sans-serif" fontWeight="800">
+            Spring Boot 3
           </text>
-
-          {/* Hive Storage */}
-          <rect x="256" y="37" width="58" height="56" rx="10" fill="#236B4A" stroke="#F8F7F2" strokeOpacity="0.4" strokeWidth="1.5" />
-          <text x="285" y="61" textAnchor="middle" fill="#F8F7F2" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-            HIVE
+          <text x="234" y="129" textAnchor="middle" fill="#E6E8E1" fontSize="9" fontFamily="Inter, sans-serif">
+            Offres &amp; Expéditions
           </text>
-          <text x="285" y="77" textAnchor="middle" fill="#F8F7F2" fillOpacity="0.8" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-            Staging
+          <text x="234" y="144" textAnchor="middle" fill="#A9D3BE" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            Docker
           </text>
 
-          {/* Snowflake Star Schema */}
-          <rect x="334" y="29" width="52" height="72" rx="10" fill="#E88945" />
-          <text x="360" y="59" textAnchor="middle" fill="#123B2A" fontSize="8.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-            SNOWFLAKE
+          {/* PostgreSQL */}
+          <rect x="322" y="50" width="114" height="52" rx="9" fill="#FFFFFF" stroke="#236B4A" strokeWidth="1.4" />
+          <text x="379" y="73" textAnchor="middle" fill="#123B2A" fontSize="10.5" fontFamily="Manrope, sans-serif" fontWeight="800">
+            PostgreSQL
           </text>
-          <text x="360" y="74" textAnchor="middle" fill="#123B2A" fontSize="8" fontFamily="JetBrains Mono, monospace" fontWeight="600">
-            SQL • BI
+          <text x="379" y="89" textAnchor="middle" fill="#525B54" fontSize="8.5" fontFamily="Inter, sans-serif">
+            Persistance relationnelle
+          </text>
+
+          {/* Wave Sandbox */}
+          <rect x="322" y="118" width="114" height="52" rx="9" fill="#EBF2EE" stroke="#236B4A" strokeWidth="1.2" />
+          <text x="379" y="141" textAnchor="middle" fill="#123B2A" fontSize="10.5" fontFamily="Manrope, sans-serif" fontWeight="800">
+            Wave Sandbox
+          </text>
+          <text x="379" y="157" textAnchor="middle" fill="#236B4A" fontSize="8.5" fontFamily="Inter, sans-serif">
+            Séquestre &amp; Paiement
+          </text>
+
+          {/* Footer metadata */}
+          <text x="24" y="198" fill="#737D75" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            Producteurs · Commerçants · Transporteurs · Destinataires
+          </text>
+        </svg>
+      );
+
+    case 'mamacare':
+      return (
+        <svg
+          className="w-full h-full"
+          viewBox="0 0 460 220"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="Architecture fonctionnelle MamaCare IA : Streamlit, PEV Sénégal, Triage OMS/PCIME, Nutrition OMS et Gemini API"
+        >
+          <rect width="460" height="220" rx="12" fill="#F8F7F2" />
+          <text x="24" y="28" fill="#525B54" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="600">
+            PRÉVENTION &amp; ORIENTATION SANTÉ · 0–5 ANS
+          </text>
+          <line x1="24" y1="38" x2="436" y2="38" stroke="#E6E8E1" strokeWidth="1" />
+
+          {/* Flux */}
+          <path
+            d="M142 110 H174 M308 110 H336"
+            stroke="#236B4A"
+            strokeWidth="1.6"
+            className="animate-data-flow"
+          />
+
+          {/* Interface Streamlit */}
+          <rect x="24" y="64" width="118" height="92" rx="10" fill="#123B2A" />
+          <text x="83" y="88" textAnchor="middle" fill="#A9D3BE" fontSize="8.5" fontFamily="JetBrains Mono, monospace" fontWeight="600">
+            PYTHON · WEB
+          </text>
+          <text x="83" y="110" textAnchor="middle" fill="#FFFFFF" fontSize="11.5" fontFamily="Manrope, sans-serif" fontWeight="800">
+            MamaCare IA
+          </text>
+          <text x="83" y="128" textAnchor="middle" fill="#E6E8E1" fontSize="9" fontFamily="Inter, sans-serif">
+            Streamlit · 4 Langues
+          </text>
+          <text x="83" y="143" textAnchor="middle" fill="#A9D3BE" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            Profils Enfants
+          </text>
+
+          {/* 3 Modules centraux */}
+          <rect x="174" y="52" width="134" height="34" rx="8" fill="#FFFFFF" stroke="#236B4A" strokeWidth="1.4" />
+          <text x="241" y="73" textAnchor="middle" fill="#123B2A" fontSize="9.5" fontFamily="Manrope, sans-serif" fontWeight="700">
+            Vaccination PEV · PDF
+          </text>
+
+          <rect x="174" y="93" width="134" height="34" rx="8" fill="#FFFFFF" stroke="#E6E8E1" strokeWidth="1.4" />
+          <text x="241" y="114" textAnchor="middle" fill="#202820" fontSize="9.5" fontFamily="Manrope, sans-serif" fontWeight="700">
+            Triage OMS / PCIME
+          </text>
+
+          <rect x="174" y="134" width="134" height="34" rx="8" fill="#FFFFFF" stroke="#E6E8E1" strokeWidth="1.4" />
+          <text x="241" y="155" textAnchor="middle" fill="#202820" fontSize="9.5" fontFamily="Manrope, sans-serif" fontWeight="700">
+            Courbes Croissance OMS
+          </text>
+
+          {/* Backend IA & Data */}
+          <rect x="336" y="64" width="100" height="92" rx="10" fill="#EBF2EE" stroke="#236B4A" strokeWidth="1.3" />
+          <text x="386" y="92" textAnchor="middle" fill="#123B2A" fontSize="10" fontFamily="Manrope, sans-serif" fontWeight="800">
+            Gemini API
+          </text>
+          <line x1="352" y1="104" x2="420" y2="104" stroke="#C8D8CF" strokeWidth="1" />
+          <text x="386" y="123" textAnchor="middle" fill="#236B4A" fontSize="9.5" fontFamily="Manrope, sans-serif" fontWeight="700">
+            MySQL / SQLite
+          </text>
+          <text x="386" y="140" textAnchor="middle" fill="#525B54" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            ReportLab · Docker
+          </text>
+
+          <text x="24" y="198" fill="#737D75" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            Orientation &amp; Prévention · Ne remplace pas un professionnel de santé
+          </text>
+        </svg>
+      );
+
+    case 'youtube-pipeline':
+      return (
+        <svg
+          className="w-full h-full"
+          viewBox="0 0 460 220"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="Pipeline Data Engineering YouTube : API YouTube, Apache Kafka, Apache Hive, Snowflake schéma en étoile et TextBlob"
+        >
+          <rect width="460" height="220" rx="12" fill="#F8F7F2" />
+          <text x="24" y="28" fill="#525B54" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="600">
+            PIPELINE STREAMING · SCHÉMA EN ÉTOILE &amp; SENTIMENTS
+          </text>
+          <line x1="24" y1="38" x2="436" y2="38" stroke="#E6E8E1" strokeWidth="1" />
+
+          {/* Connecteurs */}
+          <path
+            d="M104 108 H134 M218 108 H248 M326 84 L350 74 M326 132 L350 142"
+            stroke="#236B4A"
+            strokeWidth="1.6"
+            className="animate-data-flow"
+          />
+
+          {/* 1. API YouTube */}
+          <rect x="20" y="74" width="84" height="68" rx="9" fill="#FFFFFF" stroke="#E6E8E1" strokeWidth="1.5" />
+          <text x="62" y="102" textAnchor="middle" fill="#123B2A" fontSize="10" fontFamily="Manrope, sans-serif" fontWeight="800">
+            YouTube
+          </text>
+          <text x="62" y="118" textAnchor="middle" fill="#525B54" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            API · Python
+          </text>
+
+          {/* 2. Kafka */}
+          <rect x="134" y="74" width="84" height="68" rx="9" fill="#123B2A" />
+          <text x="176" y="102" textAnchor="middle" fill="#FFFFFF" fontSize="10.5" fontFamily="Manrope, sans-serif" fontWeight="800">
+            Kafka
+          </text>
+          <text x="176" y="118" textAnchor="middle" fill="#A9D3BE" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            Ingestion Flux
+          </text>
+
+          {/* 3. Hive + Snowflake */}
+          <rect x="248" y="56" width="78" height="46" rx="8" fill="#FFFFFF" stroke="#236B4A" strokeWidth="1.4" />
+          <text x="287" y="76" textAnchor="middle" fill="#123B2A" fontSize="10" fontFamily="Manrope, sans-serif" fontWeight="800">
+            Hive
+          </text>
+          <text x="287" y="91" textAnchor="middle" fill="#525B54" fontSize="8" fontFamily="JetBrains Mono, monospace">
+            Stockage SQL
+          </text>
+
+          <rect x="248" y="114" width="78" height="46" rx="8" fill="#236B4A" />
+          <text x="287" y="134" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontFamily="Manrope, sans-serif" fontWeight="800">
+            Snowflake
+          </text>
+          <text x="287" y="149" textAnchor="middle" fill="#E6E8E1" fontSize="8" fontFamily="JetBrains Mono, monospace">
+            Star Schema
+          </text>
+
+          {/* 4. NLP Sentiments */}
+          <rect x="350" y="56" width="90" height="104" rx="9" fill="#EBF2EE" stroke="#236B4A" strokeWidth="1.3" />
+          <text x="395" y="77" textAnchor="middle" fill="#123B2A" fontSize="9.5" fontFamily="Manrope, sans-serif" fontWeight="800">
+            TextBlob NLP
+          </text>
+          <rect x="362" y="88" width="66" height="18" rx="4" fill="#FFFFFF" />
+          <text x="395" y="100" textAnchor="middle" fill="#123B2A" fontSize="8" fontFamily="JetBrains Mono, monospace" fontWeight="600">
+            + Positif
+          </text>
+          <rect x="362" y="111" width="66" height="18" rx="4" fill="#FFFFFF" />
+          <text x="395" y="123" textAnchor="middle" fill="#525B54" fontSize="8" fontFamily="JetBrains Mono, monospace" fontWeight="600">
+            · Neutre
+          </text>
+          <rect x="362" y="134" width="66" height="18" rx="4" fill="#FFFFFF" />
+          <text x="395" y="146" textAnchor="middle" fill="#202820" fontSize="8" fontFamily="JetBrains Mono, monospace" fontWeight="600">
+            − Négatif
+          </text>
+
+          <text x="24" y="198" fill="#737D75" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            Fact_Youtube · Dim_Video · Dim_Channel · Dim_Time
           </text>
         </svg>
       );
@@ -65,317 +250,55 @@ export const ProjectSchematic: React.FC<ProjectSchematicProps> = ({ type }) => {
     case 'ml-housing':
       return (
         <svg
-          className="w-full h-36"
-          viewBox="0 0 400 130"
+          className="w-full h-full"
+          viewBox="0 0 460 220"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           role="img"
-          aria-label="Modèle Random Forest de prédiction immobilière avec score R² de 0,77"
+          aria-label="Pipeline Machine Learning Prédiction des loyers : Pandas, Random Forest Scikit-learn, R² ≈ 0,767 et interface Gradio"
         >
-          {/* Courbe de régression / prédiction */}
-          <rect x="18" y="22" width="175" height="86" rx="10" fill="#123B2A" stroke="#236B4A" strokeWidth="1.5" />
-          <line x1="36" y1="92" x2="175" y2="92" stroke="#236B4A" strokeWidth="1.2" />
-          <line x1="36" y1="36" x2="36" y2="92" stroke="#236B4A" strokeWidth="1.2" />
-          {/* Droite d'ajustement R² = 0.77 */}
-          <line x1="42" y1="84" x2="168" y2="42" stroke="#E88945" strokeWidth="2.2" />
-          <circle cx="55" cy="79" r="3.5" fill="#F8F7F2" />
-          <circle cx="74" cy="70" r="3.5" fill="#F8F7F2" />
-          <circle cx="95" cy="68" r="3.5" fill="#E88945" />
-          <circle cx="116" cy="57" r="3.5" fill="#F8F7F2" />
-          <circle cx="138" cy="53" r="3.5" fill="#E88945" />
-          <circle cx="158" cy="45" r="3.5" fill="#F8F7F2" />
+          <rect width="460" height="220" rx="12" fill="#F8F7F2" />
+          <text x="24" y="28" fill="#525B54" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="600">
+            MODÉLISATION PRÉDICTIVE · RANDOM FOREST &amp; GRADIO
+          </text>
+          <line x1="24" y1="38" x2="436" y2="38" stroke="#E6E8E1" strokeWidth="1" />
 
-          {/* Arbres de décision Random Forest */}
-          <path d="M193 65 H220" stroke="#E88945" strokeWidth="2" strokeDasharray="3 3" />
-          <rect x="220" y="22" width="162" height="86" rx="10" fill="#123B2A" stroke="#E88945" strokeWidth="1.5" />
-          <text x="301" y="45" textAnchor="middle" fill="#F8F7F2" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-            RANDOM FOREST
-          </text>
-          <text x="301" y="63" textAnchor="middle" fill="#F8F7F2" fillOpacity="0.75" fontSize="9" fontFamily="JetBrains Mono, monospace">
-            Pandas • Scikit-learn
-          </text>
-          <rect x="248" y="73" width="106" height="22" rx="6" fill="#E88945" />
-          <text x="301" y="88" textAnchor="middle" fill="#123B2A" fontSize="10.5" fontFamily="JetBrains Mono, monospace" fontWeight="800">
-            R² ≈ 0,77
-          </text>
-        </svg>
-      );
-
-    case 'uasz-ml':
-      return (
-        <svg
-          className="w-full h-36"
-          viewBox="0 0 400 130"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          role="img"
-          aria-label="Workflow collaboratif Machine Learning au sein de l'UASZ AI Community"
-        >
-          <path d="M112 65 H150 M250 65 H288" stroke="#E88945" strokeWidth="2" />
-          <rect x="20" y="35" width="92" height="60" rx="10" fill="#123B2A" stroke="#236B4A" strokeWidth="1.5" />
-          <text x="66" y="61" textAnchor="middle" fill="#F8F7F2" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-            DATA PREP
-          </text>
-          <text x="66" y="77" textAnchor="middle" fill="#E88945" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-            Nettoyage
+          {/* Graphique de régression sobre */}
+          <rect x="24" y="56" width="194" height="114" rx="10" fill="#FFFFFF" stroke="#E6E8E1" strokeWidth="1.5" />
+          <line x1="46" y1="150" x2="198" y2="150" stroke="#E6E8E1" strokeWidth="1.2" />
+          <line x1="46" y1="74" x2="46" y2="150" stroke="#E6E8E1" strokeWidth="1.2" />
+          <line x1="54" y1="140" x2="188" y2="82" stroke="#123B2A" strokeWidth="2" />
+          <circle cx="64" cy="136" r="3.5" fill="#236B4A" />
+          <circle cx="84" cy="124" r="3.5" fill="#123B2A" />
+          <circle cx="102" cy="122" r="3.5" fill="#236B4A" />
+          <circle cx="124" cy="108" r="3.5" fill="#123B2A" />
+          <circle cx="148" cy="102" r="3.5" fill="#236B4A" />
+          <circle cx="172" cy="88" r="3.5" fill="#123B2A" />
+          <text x="122" y="164" textAnchor="middle" fill="#737D75" fontSize="8" fontFamily="JetBrains Mono, monospace">
+            Prédictions vs Valeurs réelles
           </text>
 
-          <rect x="150" y="30" width="100" height="70" rx="12" fill="#236B4A" stroke="#E88945" strokeWidth="1.8" />
-          <text x="200" y="59" textAnchor="middle" fill="#F8F7F2" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-            SCIKIT-LEARN
+          {/* Connecteur */}
+          <path d="M218 113 H248" stroke="#236B4A" strokeWidth="1.6" className="animate-data-flow" />
+
+          {/* Carte Métrique + Gradio */}
+          <rect x="248" y="56" width="188" height="114" rx="10" fill="#123B2A" />
+          <text x="342" y="81" textAnchor="middle" fill="#A9D3BE" fontSize="8.5" fontFamily="JetBrains Mono, monospace" fontWeight="600">
+            SCIKIT-LEARN · PANDAS
           </text>
-          <text x="200" y="76" textAnchor="middle" fill="#F8F7F2" fillOpacity="0.85" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-            Entraînement ML
+          <text x="342" y="106" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontFamily="Manrope, sans-serif" fontWeight="800">
+            Random Forest
+          </text>
+          <rect x="276" y="118" width="132" height="26" rx="6" fill="#236B4A" />
+          <text x="342" y="135" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontFamily="JetBrains Mono, monospace" fontWeight="700">
+            R² ≈ 0,767
+          </text>
+          <text x="342" y="160" textAnchor="middle" fill="#E6E8E1" fontSize="8.5" fontFamily="Inter, sans-serif">
+            Interface interactive Gradio
           </text>
 
-          <rect x="288" y="35" width="92" height="60" rx="10" fill="#123B2A" stroke="#236B4A" strokeWidth="1.5" />
-          <text x="334" y="61" textAnchor="middle" fill="#E88945" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-            ÉVALUATION
-          </text>
-          <text x="334" y="77" textAnchor="middle" fill="#F8F7F2" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-            UASZ AI Team
-          </text>
-        </svg>
-      );
-
-    case 'edepot-microservices':
-      return (
-        <svg
-          className="w-full h-36"
-          viewBox="0 0 400 130"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          role="img"
-          aria-label="Architecture Microservices de la plateforme logistique E-Dépôt en Casamance"
-        >
-          {/* Connecteurs Client -> Services -> PostgreSQL */}
-          <path d="M104 65 L148 40 M104 65 L148 90 M256 40 L298 65 M256 90 L298 65" stroke="#E88945" strokeWidth="1.8" />
-          {/* Frontend React */}
-          <rect x="18" y="40" width="86" height="50" rx="10" fill="#123B2A" stroke="#236B4A" strokeWidth="1.5" />
-          <text x="61" y="62" textAnchor="middle" fill="#F8F7F2" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-            REACT.JS
-          </text>
-          <text x="61" y="77" textAnchor="middle" fill="#E88945" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-            Portail Web
-          </text>
-
-          {/* Microservices Spring Boot */}
-          <rect x="148" y="18" width="108" height="42" rx="8" fill="#236B4A" stroke="#F8F7F2" strokeOpacity="0.4" />
-          <text x="202" y="38" textAnchor="middle" fill="#F8F7F2" fontSize="9" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-            SPRING BOOT
-          </text>
-          <text x="202" y="51" textAnchor="middle" fill="#F8F7F2" fillOpacity="0.8" fontSize="8" fontFamily="JetBrains Mono, monospace">
-            Service Expéditions
-          </text>
-
-          <rect x="148" y="70" width="108" height="42" rx="8" fill="#236B4A" stroke="#F8F7F2" strokeOpacity="0.4" />
-          <text x="202" y="90" textAnchor="middle" fill="#F8F7F2" fontSize="9" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-            MICROSERVICES
-          </text>
-          <text x="202" y="103" textAnchor="middle" fill="#F8F7F2" fillOpacity="0.8" fontSize="8" fontFamily="JetBrains Mono, monospace">
-            Acteurs & Trajets
-          </text>
-
-          {/* PostgreSQL */}
-          <rect x="298" y="40" width="84" height="50" rx="10" fill="#123B2A" stroke="#E88945" strokeWidth="1.5" />
-          <text x="340" y="62" textAnchor="middle" fill="#E88945" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-            POSTGRESQL
-          </text>
-          <text x="340" y="77" textAnchor="middle" fill="#F8F7F2" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-            Persistance
-          </text>
-        </svg>
-      );
-
-    case 'notes-bi-dw':
-      return (
-        <svg
-          className="w-full h-36"
-          viewBox="0 0 400 130"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          role="img"
-          aria-label="Architecture décisionnelle EduAnalytics : MySQL, ETL Python, Data Warehouse et BI"
-        >
-          <path
-            d="M94 65 H140 M230 65 H276"
-            stroke="#E88945"
-            strokeWidth="2"
-            className="animate-data-flow"
-          />
-          <rect x="16" y="34" width="78" height="62" rx="10" fill="#123B2A" stroke="#236B4A" strokeWidth="1.5" />
-          <text x="55" y="59" textAnchor="middle" fill="#F8F7F2" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-            MYSQL / CSV
-          </text>
-          <text x="55" y="75" textAnchor="middle" fill="#E88945" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-            1 347 Notes
-          </text>
-
-          <rect x="140" y="28" width="90" height="74" rx="10" fill="#236B4A" stroke="#E88945" strokeWidth="1.6" />
-          <text x="185" y="55" textAnchor="middle" fill="#F8F7F2" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-            ETL PYTHON
-          </text>
-          <text x="185" y="71" textAnchor="middle" fill="#F8F7F2" fillOpacity="0.85" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-            MCD / MLD
-          </text>
-          <text x="185" y="86" textAnchor="middle" fill="#E88945" fontSize="8" fontFamily="JetBrains Mono, monospace">
-            Data Warehouse
-          </text>
-
-          <rect x="276" y="32" width="108" height="66" rx="10" fill="#123B2A" stroke="#E88945" strokeWidth="1.5" />
-          <text x="330" y="55" textAnchor="middle" fill="#E88945" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-            EDUANALYTICS
-          </text>
-          <text x="330" y="71" textAnchor="middle" fill="#F8F7F2" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-            360 Étudiants
-          </text>
-          <text x="330" y="85" textAnchor="middle" fill="#F8F7F2" fillOpacity="0.7" fontSize="8" fontFamily="JetBrains Mono, monospace">
-            Dashboard BI
-          </text>
-        </svg>
-      );
-
-    case 'tourism-mobile':
-      return (
-        <svg
-          className="w-full h-36"
-          viewBox="0 0 400 130"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          role="img"
-          aria-label="Architecture Mobile Flutter et Microservices Spring Boot pour visites touristiques"
-        >
-          <path
-            d="M110 65 H150 M254 65 H292"
-            stroke="#E88945"
-            strokeWidth="2"
-            className="animate-data-flow"
-          />
-          {/* Mobile Frame */}
-          <rect x="24" y="24" width="86" height="82" rx="14" fill="#123B2A" stroke="#E88945" strokeWidth="1.6" />
-          <line x1="54" y1="33" x2="80" y2="33" stroke="#236B4A" strokeWidth="2.5" strokeLinecap="round" />
-          <text x="67" y="61" textAnchor="middle" fill="#F8F7F2" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-            FLUTTER
-          </text>
-          <text x="67" y="77" textAnchor="middle" fill="#E88945" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-            App Mobile
-          </text>
-          <text x="67" y="92" textAnchor="middle" fill="#F8F7F2" fillOpacity="0.7" fontSize="7.5" fontFamily="JetBrains Mono, monospace">
-            Circuits &amp; Sites
-          </text>
-
-          {/* Spring Boot API */}
-          <rect x="150" y="32" width="104" height="66" rx="10" fill="#236B4A" stroke="#F8F7F2" strokeOpacity="0.4" strokeWidth="1.5" />
-          <text x="202" y="57" textAnchor="middle" fill="#F8F7F2" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-            SPRING BOOT
-          </text>
-          <text x="202" y="73" textAnchor="middle" fill="#E88945" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-            API REST
-          </text>
-          <text x="202" y="87" textAnchor="middle" fill="#F8F7F2" fillOpacity="0.8" fontSize="7.5" fontFamily="JetBrains Mono, monospace">
-            Réservations
-          </text>
-
-          {/* MySQL */}
-          <rect x="292" y="36" width="90" height="58" rx="10" fill="#123B2A" stroke="#236B4A" strokeWidth="1.5" />
-          <text x="337" y="61" textAnchor="middle" fill="#E88945" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-            MYSQL
-          </text>
-          <text x="337" y="77" textAnchor="middle" fill="#F8F7F2" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-            Patrimoine
-          </text>
-        </svg>
-      );
-
-    case 'mamacare-ai':
-      return (
-        <svg
-          className="w-full h-36"
-          viewBox="0 0 400 130"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          role="img"
-          aria-label="Architecture MamaCare IA : Streamlit, Calendrier Vaccinal PEV, Triage PCIME et Assistant IA"
-        >
-          <path
-            d="M110 65 L148 40 M110 65 L148 90 M260 40 L294 65 M260 90 L294 65"
-            stroke="#E88945"
-            strokeWidth="1.8"
-            className="animate-data-flow"
-          />
-          <rect x="18" y="38" width="92" height="54" rx="10" fill="#123B2A" stroke="#236B4A" strokeWidth="1.5" />
-          <text x="64" y="61" textAnchor="middle" fill="#F8F7F2" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-            MAMACARE
-          </text>
-          <text x="64" y="77" textAnchor="middle" fill="#E88945" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-            Streamlit UI
-          </text>
-
-          <rect x="148" y="18" width="112" height="42" rx="8" fill="#236B4A" stroke="#E88945" strokeWidth="1.4" />
-          <text x="204" y="37" textAnchor="middle" fill="#F8F7F2" fontSize="9" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-            CALENDRIER PEV
-          </text>
-          <text x="204" y="50" textAnchor="middle" fill="#F8F7F2" fillOpacity="0.8" fontSize="8" fontFamily="JetBrains Mono, monospace">
-            Vaccins Sénégal JSON
-          </text>
-
-          <rect x="148" y="70" width="112" height="42" rx="8" fill="#236B4A" stroke="#F8F7F2" strokeOpacity="0.4" />
-          <text x="204" y="89" textAnchor="middle" fill="#F8F7F2" fontSize="9" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-            TRIAGE PCIME
-          </text>
-          <text x="204" y="102" textAnchor="middle" fill="#F8F7F2" fillOpacity="0.8" fontSize="8" fontFamily="JetBrains Mono, monospace">
-            Nutrition OMS
-          </text>
-
-          <rect x="294" y="36" width="88" height="58" rx="10" fill="#E88945" />
-          <text x="338" y="61" textAnchor="middle" fill="#123B2A" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="800">
-            IA SANTÉ
-          </text>
-          <text x="338" y="77" textAnchor="middle" fill="#123B2A" fontSize="8" fontFamily="JetBrains Mono, monospace" fontWeight="600">
-            Assistance
-          </text>
-        </svg>
-      );
-
-    case 'university-3tier':
-      return (
-        <svg
-          className="w-full h-36"
-          viewBox="0 0 400 130"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          role="img"
-          aria-label="Architecture 3 couches Jakarta EE, Apache Tomcat et MySQL"
-        >
-          <path d="M122 65 H150 M250 65 H278" stroke="#E88945" strokeWidth="2" />
-          {/* Couche 1 : Présentation */}
-          <rect x="22" y="35" width="100" height="60" rx="10" fill="#123B2A" stroke="#236B4A" strokeWidth="1.5" />
-          <text x="72" y="58" textAnchor="middle" fill="#F8F7F2" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-            PRÉSENTATION
-          </text>
-          <text x="72" y="75" textAnchor="middle" fill="#E88945" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-            Web UI / Vues
-          </text>
-
-          {/* Couche 2 : Métier Jakarta EE */}
-          <rect x="150" y="30" width="100" height="70" rx="10" fill="#236B4A" stroke="#E88945" strokeWidth="1.6" />
-          <text x="200" y="56" textAnchor="middle" fill="#F8F7F2" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-            JAKARTA EE
-          </text>
-          <text x="200" y="72" textAnchor="middle" fill="#F8F7F2" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-            Servlets • Tomcat
-          </text>
-          <text x="200" y="86" textAnchor="middle" fill="#E88945" fontSize="8" fontFamily="JetBrains Mono, monospace">
-            Couche Métier
-          </text>
-
-          {/* Couche 3 : Données MySQL */}
-          <rect x="278" y="35" width="100" height="60" rx="10" fill="#123B2A" stroke="#236B4A" strokeWidth="1.5" />
-          <text x="328" y="58" textAnchor="middle" fill="#F8F7F2" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-            MYSQL RDBMS
-          </text>
-          <text x="328" y="75" textAnchor="middle" fill="#E88945" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-            Étudiants & Notes
+          <text x="24" y="198" fill="#737D75" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            Nettoyage · Feature Engineering · Validation · Déploiement Gradio
           </text>
         </svg>
       );

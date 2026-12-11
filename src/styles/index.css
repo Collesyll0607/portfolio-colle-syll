@@ -4,92 +4,78 @@
 
 @layer base {
   :root {
-    --color-primary: #123B2A;
-    --color-secondary: #236B4A;
-    --color-cream: #F8F7F2;
-    --color-white: #FFFFFF;
-    --color-orange: #E88945;
-    --color-charcoal: #202820;
+    --forest: #123B2A;
+    --forest-secondary: #236B4A;
+    --canvas: #F8F7F2;
+    --surface: #FFFFFF;
+    --ink: #202820;
+    --hairline: #E6E8E1;
   }
 
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
-    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Manrope', 'Inter', system-ui, sans-serif;
   }
 
   body {
     overflow-x: hidden;
   }
+
+  /* Accessibilité : focus clavier net et cohérent */
+  :focus-visible {
+    outline: 2px solid #236B4A;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
 }
 
 @layer utilities {
-  /* Grille subtile d'ingénierie Data en arrière-plan */
-  .bg-data-grid {
-    background-size: 36px 36px;
-    background-image: 
-      linear-gradient(to right, rgba(18, 59, 42, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(18, 59, 42, 0.05) 1px, transparent 1px);
+  /* Trame architecturale très légère pour le Hero */
+  .bg-architectural-grid {
+    background-size: 48px 48px;
+    background-image:
+      linear-gradient(to right, rgba(18, 59, 42, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(18, 59, 42, 0.035) 1px, transparent 1px);
   }
 
-  .dark .bg-data-grid {
-    background-size: 36px 36px;
-    background-image: 
-      linear-gradient(to right, rgba(248, 247, 242, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(248, 247, 242, 0.04) 1px, transparent 1px);
-  }
-
-  .bg-radial-glow {
-    background: radial-gradient(
-      circle at 75% 25%,
-      rgba(35, 107, 74, 0.12) 0%,
-      rgba(232, 137, 69, 0.07) 35%,
-      transparent 70%
-    );
-  }
-
-  .dark .bg-radial-glow {
-    background: radial-gradient(
-      circle at 75% 25%,
-      rgba(35, 107, 74, 0.22) 0%,
-      rgba(232, 137, 69, 0.1) 35%,
-      transparent 70%
-    );
+  .dark .bg-architectural-grid {
+    background-size: 48px 48px;
+    background-image:
+      linear-gradient(to right, rgba(242, 244, 238, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(242, 244, 238, 0.035) 1px, transparent 1px);
   }
 }
 
-/* Animations fluides pour les connexions de données SVG */
+/* Flux discret pour les schémas d'architecture SVG */
 @keyframes dashFlow {
   to {
-    stroke-dashoffset: -28;
+    stroke-dashoffset: -24;
   }
 }
 
 .animate-data-flow {
-  stroke-dasharray: 6 8;
-  animation: dashFlow 2.2s linear infinite;
+  stroke-dasharray: 5 7;
+  animation: dashFlow 2.6s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .animate-data-flow {
     animation: none;
   }
 }
 
-/* Sélection de texte élégante */
-::selection {
-  background-color: rgba(232, 137, 69, 0.28);
-  color: #123B2A;
-}
-
-.dark ::selection {
-  background-color: rgba(232, 137, 69, 0.35);
-  color: #F8F7F2;
-}
-
-/* Barre de défilement personnalisée élégante */
+/* Barre de défilement sobre */
 ::-webkit-scrollbar {
-  width: 9px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -97,20 +83,24 @@
 }
 
 .dark ::-webkit-scrollbar-track {
-  background: #0B1913;
+  background: #0D1511;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #123B2A;
+  background: #C9D1CA;
   border-radius: 9999px;
   border: 2px solid #F8F7F2;
 }
 
-.dark ::-webkit-scrollbar-thumb {
+::-webkit-scrollbar-thumb:hover {
   background: #236B4A;
-  border: 2px solid #0B1913;
 }
 
-::-webkit-scrollbar-thumb:hover {
+.dark ::-webkit-scrollbar-thumb {
+  background: #213329;
+  border: 2px solid #0D1511;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
   background: #236B4A;
 }

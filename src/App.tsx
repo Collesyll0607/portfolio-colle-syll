@@ -34,7 +34,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-brand-cream text-brand-charcoal dark:bg-brand-darkBg dark:text-brand-cream transition-colors duration-300">
+    <div className="min-h-screen flex flex-col bg-canvas text-ink dark:bg-dark-canvas dark:text-dark-ink transition-colors duration-300">
       <Navbar isDark={isDark} onToggleTheme={handleToggleTheme} />
       <main className="flex-1">
         <HeroSection />
