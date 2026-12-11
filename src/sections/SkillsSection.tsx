@@ -1,89 +1,108 @@
-import React from 'react';
-import {
-  BrainCircuit,
-  Code2,
-  Database,
-  Network,
-  Workflow,
-  Wrench,
-} from 'lucide-react';
-import { SKILL_GROUPS, SkillGroup } from '../data/portfolioData';
-import { SectionHeading } from '../components/SectionHeading';
+import React, { useState } from 'react';
+import { SKILL_GROUPS } from '../data/portfolioData';
+import { TechLogo } from '../components/TechLogo';
 import { RevealOnScroll } from '../components/RevealOnScroll';
 
-const GROUP_ICONS: Record<SkillGroup['iconName'], React.FC<{ className?: string }>> = {
-  Code2,
-  Workflow,
-  BrainCircuit,
-  Database,
-  Network,
-  Wrench,
-};
-
 export const SkillsSection: React.FC = () => {
+  const [activeGroupId, setActiveGroupId] = useState<string>('developpement');
+
+  const selectedGroups =
+    activeGroupId === 'all'
+      ? SKILL_GROUPS
+      : SKILL_GROUPS.filter((group) => group.id === activeGroupId);
+
   return (
     <section
       id="competences"
-      className="py-20 sm:py-28 bg-canvas dark:bg-dark-canvas border-b border-hairline dark:border-dark-border"
+      className="py-20 sm:py-28 bg-dot-grid border-b border-hairline dark:border-dark-border"
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <SectionHeading
-          index="02"
-          eyebrow="Compétences"
-          title="Environnement technique organisé par domaine"
-          subtitle="Une présentation claire et mesurée des langages, outils et concepts mobilisés à travers mes projets applicatifs, ma certification Data Engineering et ma formation universitaire — sans barres de progression artificielles."
-        />
+      <div className="max-w-5xl mx-auto px-5 sm:px-8">
+        {/* Titre centré minimaliste avec trait vert (Style Référence 2) */}
+        <div className="text-center mb-10">
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-forest-secondary dark:text-emerald-400 font-semibold mb-2">
+            Stack &amp; Environnement Technique
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-ink dark:text-dark-ink">
+            Compétences
+          </h2>
+          <div className="w-12 h-1 bg-forest-bright rounded-full mx-auto mt-3.5" aria-hidden="true" />
+          <p className="mt-4 text-sm sm:text-base text-ink-secondary dark:text-dark-secondary max-w-xl mx-auto">
+            Technologies et notions organisées par domaine, présentées avec transparence selon mon
+            contexte réel de pratique — sans barres de progression artificielles.
+          </p>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {SKILL_GROUPS.map((group, index) => {
-            const Icon = GROUP_ICONS[group.iconName];
+        {/* Sélecteur de catégories épuré */}
+        <div
+          className="flex flex-wrap items-center justify-center gap-2 mb-12"
+          role="tablist"
+          aria-label="Catégories de compétences"
+        >
+          {SKILL_GROUPS.map((group) => {
+            const isActive = activeGroupId === group.id;
             return (
-              <RevealOnScroll key={group.id} delayMs={Math.min(index * 60, 240)} className="flex">
-                <div className="w-full rounded-xl bg-surface dark:bg-dark-surface border border-hairline dark:border-dark-border p-6 sm:p-7 flex flex-col justify-between transition-colors hover:border-forest/30 dark:hover:border-emerald-500/30">
-                  <div>
-                    {/* En-tête de catégorie */}
-                    <div className="flex items-start justify-between gap-4 mb-4">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-lg bg-forest-muted dark:bg-dark-canvas text-forest dark:text-emerald-400 flex items-center justify-center shrink-0 border border-forest/10 dark:border-dark-border">
-                          <Icon className="w-5 h-5" />
-                        </div>
-                        <h3 className="font-display text-lg font-bold text-ink dark:text-dark-ink">
-                          {group.title}
-                        </h3>
-                      </div>
-                      <span className="font-mono text-[11px] text-ink-muted dark:text-dark-muted shrink-0 mt-1">
-                        {group.items.length} éléments
-                      </span>
-                    </div>
-
-                    <p className="text-sm text-ink-secondary dark:text-dark-secondary leading-relaxed mb-5">
-                      {group.summary}
-                    </p>
-
-                    {/* Technologies sobres */}
-                    <div className="flex flex-wrap gap-2">
-                      {group.items.map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-3 py-1.5 rounded-md text-xs sm:text-[13px] font-medium bg-canvas dark:bg-dark-canvas text-ink dark:text-dark-ink border border-hairline dark:border-dark-border"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Contexte honnête d'utilisation */}
-                  <div className="mt-6 pt-4 border-t border-hairline dark:border-dark-border flex items-center justify-between text-xs text-ink-muted dark:text-dark-muted">
-                    <span>Contexte de pratique</span>
-                    <span className="font-medium text-forest-secondary dark:text-emerald-400">
-                      {group.practiceNote}
-                    </span>
-                  </div>
-                </div>
-              </RevealOnScroll>
+              <button
+                key={group.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveGroupId(group.id)}
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+                  isActive
+                    ? 'bg-forest text-white shadow-sm'
+                    : 'bg-surface dark:bg-dark-surface text-ink-secondary dark:text-dark-secondary border border-hairline dark:border-dark-border hover:border-forest/40 hover:text-ink dark:hover:text-dark-ink'
+                }`}
+              >
+                {group.title}
+              </button>
             );
           })}
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeGroupId === 'all'}
+            onClick={() => setActiveGroupId('all')}
+            className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+              activeGroupId === 'all'
+                ? 'bg-forest text-white shadow-sm'
+                : 'bg-surface dark:bg-dark-surface text-ink-secondary dark:text-dark-secondary border border-hairline dark:border-dark-border hover:border-forest/40 hover:text-ink dark:hover:text-dark-ink'
+            }`}
+          >
+            Tout afficher
+          </button>
+        </div>
+
+        {/* Grille de cartes carrées blanches flottantes avec logos officiels (Style Référence 2) */}
+        <div className="space-y-12">
+          {selectedGroups.map((group) => (
+            <RevealOnScroll key={group.id}>
+              <div className="space-y-5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 px-1">
+                  <h3 className="font-display text-base sm:text-lg font-bold text-ink dark:text-dark-ink">
+                    {group.title}
+                  </h3>
+                  <span className="text-xs font-mono text-forest-secondary dark:text-emerald-400">
+                    {group.practiceNote}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                  {group.items.map((tech) => (
+                    <div
+                      key={tech}
+                      className="group rounded-2xl bg-surface dark:bg-dark-surface border border-hairline/90 dark:border-dark-border p-5 min-h-[124px] flex flex-col items-center justify-center gap-3.5 text-center shadow-skill hover:shadow-skill-hover hover:-translate-y-1 hover:border-forest/30 dark:hover:border-emerald-500/35 transition-all duration-200"
+                    >
+                      <TechLogo name={tech} />
+                      <span className="text-xs sm:text-[13px] font-semibold text-ink dark:text-dark-ink leading-tight">
+                        {tech}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </RevealOnScroll>
+          ))}
         </div>
       </div>
     </section>

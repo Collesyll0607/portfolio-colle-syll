@@ -3,20 +3,10 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --forest: #123B2A;
-    --forest-secondary: #236B4A;
-    --canvas: #F8F7F2;
-    --surface: #FFFFFF;
-    --ink: #202820;
-    --hairline: #E6E8E1;
-  }
-
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 5rem;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
 
   h1, h2, h3, h4 {
@@ -27,32 +17,36 @@
     overflow-x: hidden;
   }
 
-  /* Accessibilité : focus clavier net et cohérent */
   :focus-visible {
-    outline: 2px solid #236B4A;
+    outline: 2px solid #16A36F;
     outline-offset: 2px;
     border-radius: 6px;
   }
 }
 
 @layer utilities {
-  /* Trame architecturale très légère pour le Hero */
-  .bg-architectural-grid {
-    background-size: 48px 48px;
+  /* Fond Hero sombre avec lueur émeraude subtile en haut à gauche (Référence 1) */
+  .bg-hero-emerald {
+    background-color: #090E0B;
     background-image:
-      linear-gradient(to right, rgba(18, 59, 42, 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(18, 59, 42, 0.035) 1px, transparent 1px);
+      radial-gradient(ellipse 60% 55% at 15% 22%, rgba(22, 163, 111, 0.18) 0%, rgba(18, 59, 42, 0.12) 45%, transparent 75%),
+      radial-gradient(ellipse 45% 40% at 85% 80%, rgba(18, 59, 42, 0.14) 0%, transparent 70%);
   }
 
-  .dark .bg-architectural-grid {
-    background-size: 48px 48px;
-    background-image:
-      linear-gradient(to right, rgba(242, 244, 238, 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(242, 244, 238, 0.035) 1px, transparent 1px);
+  /* Fond à points discrets façon grille minimaliste (Référence 2) */
+  .bg-dot-grid {
+    background-color: #F8F7F2;
+    background-image: radial-gradient(rgba(18, 59, 42, 0.16) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .dark .bg-dot-grid {
+    background-color: #090E0B;
+    background-image: radial-gradient(rgba(242, 244, 238, 0.12) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
 }
 
-/* Flux discret pour les schémas d'architecture SVG */
 @keyframes dashFlow {
   to {
     stroke-dashoffset: -24;
@@ -73,7 +67,6 @@
   }
 }
 
-/* Barre de défilement sobre */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -83,24 +76,15 @@
 }
 
 .dark ::-webkit-scrollbar-track {
-  background: #0D1511;
+  background: #090E0B;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #C9D1CA;
+  background: #C4CEC7;
   border-radius: 9999px;
   border: 2px solid #F8F7F2;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #236B4A;
-}
-
-.dark ::-webkit-scrollbar-thumb {
-  background: #213329;
-  border: 2px solid #0D1511;
-}
-
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: #236B4A;
+  background: #16A36F;
 }
