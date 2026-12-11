@@ -550,22 +550,23 @@ export const PROJECTS_DATA: ProjectItem[] = [
   {
     id: 'mamacare-ia-sante',
     title: 'MamaCare IA – Plateforme Intelligente Santé Maternelle & Pédiatrie',
-    shortTag: 'Innovation Technologique L3 • IA & Santé',
+    shortTag: 'Innovation Technologique L3 • IA & Santé (0–5 ans)',
     domain: 'data-ai',
     domainLabel: 'IA & Santé',
     status: 'completed',
     description:
-      'Plateforme interactive en Python / Streamlit dédiée à la santé maternelle et pédiatrique au Sénégal, combinant calendrier vaccinal PEV, triage des symptômes PCIME, suivi nutritionnel OMS, support multilingue et assistance par Intelligence Artificielle.',
+      'Plateforme web et mobile en Python / Streamlit dédiée à la santé maternelle et pédiatrique au Sénégal (Français, Wolof, Pulaar, Sérère) : carnet vaccinal PEV avec export PDF, triage OMS/PCIME, suivi nutritionnel OMS, bibliothèque audio et assistant IA multilingue.',
     highlights: [
-      'Conception et développement du module Calendrier Vaccinal PEV du Sénégal avec structuration complète des données JSON',
-      'Intégration collaborative avec les modules Assistant IA, Triage PCIME, Nutrition OMS et langues locales',
-      'Application concrète des technologies numériques et de l’IA au service d’un enjeu de santé publique',
+      'Développement du module Carnet de Santé & Calendrier Vaccinal PEV du Sénégal (suivi des doses, alertes et export PDF ReportLab)',
+      'Intégration collaborative avec l’Assistant IA multilingue (4 langues + vocal), le triage OMS/PCIME et les courbes de croissance OMS',
+      'Architecture hybride MySQL 8 / SQLite, Docker Compose et suite de 7 tests automatisés — déployée en ligne sur Streamlit Cloud',
     ],
-    technologies: ['Python', 'Streamlit', 'JSON', 'IA Appliquée', 'Git'],
-    keyMetric: 'IA Santé • PEV & PCIME',
+    technologies: ['Python', 'Streamlit', 'MySQL / SQLite', 'Docker', 'IA Appliquée'],
+    keyMetric: 'IA Santé • 4 Langues & PEV',
     architectureType: 'mamacare-ai',
     githubUrl:
       'https://github.com/Mamadoulaminecissoko/Projet_Innovations_Technologiques',
+    liveUrl: 'https://projetinnovationstechnologiques-2g5f7dp9zdzzsxqbasd2y3.streamlit.app/',
   },
   {
     id: 'gestion-universitaire-jee',

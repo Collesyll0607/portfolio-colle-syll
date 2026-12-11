@@ -18,7 +18,7 @@ Portfolio personnel moderne, responsive et haut de gamme conçu pour **Collé Sy
 | **4. Système Décisionnel & Data Warehouse – Gestion des Notes (`EduAnalytics`)** | [https://collesyll0607.github.io/projet-global-gestion-notes/](https://collesyll0607.github.io/projet-global-gestion-notes/) | [Collesyll0607/projet-global-gestion-notes](https://github.com/Collesyll0607/projet-global-gestion-notes) | ✅ Déployé |
 | **5. Application de gestion universitaire (Jakarta EE / N-tier)** | [https://collesyll0607.github.io/gestion-universitaire-jee/](https://collesyll0607.github.io/gestion-universitaire-jee/) | [Collesyll0607/gestion-universitaire-jee](https://github.com/Collesyll0607/gestion-universitaire-jee) | ✅ Déployé |
 | **6. Application Mobile & Microservices – Réservation de Visites Touristiques** | *Application mobile Flutter & API Spring Boot* | [Collesyll0607/App_mobile_reservation_visites_touristiques](https://github.com/Collesyll0607/App_mobile_reservation_visites_touristiques) | ✅ Finalisé |
-| **7. MamaCare IA – Santé Maternelle & Pédiatrie** | *Application Streamlit IA & Santé* | [Mamadoulaminecissoko/Projet_Innovations_Technologiques](https://github.com/Mamadoulaminecissoko/Projet_Innovations_Technologiques) | ✅ Finalisé |
+| **7. MamaCare IA – Santé Maternelle & Pédiatrie** | [https://projetinnovationstechnologiques-2g5f7dp9zdzzsxqbasd2y3.streamlit.app/](https://projetinnovationstechnologiques-2g5f7dp9zdzzsxqbasd2y3.streamlit.app/) | [Mamadoulaminecissoko/Projet_Innovations_Technologiques](https://github.com/Mamadoulaminecissoko/Projet_Innovations_Technologiques) | ✅ Déployé |
 
 ---
 
