@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { ExternalLink, Github } from 'lucide-react';
+import { ExternalLink, Github, Layers } from 'lucide-react';
 import { PROFILE_DATA, PROJECTS_DATA, ProjectDomain } from '../data/portfolioData';
 import { SectionHeading } from '../components/SectionHeading';
 import { ProjectCard } from '../components/ProjectCard';
+import { RevealOnScroll } from '../components/RevealOnScroll';
 
 type FilterType = 'all' | ProjectDomain;
 
@@ -16,6 +17,7 @@ export const ProjectsSection: React.FC = () => {
 
   const dataAiCount = PROJECTS_DATA.filter((p) => p.domain === 'data-ai').length;
   const webCount = PROJECTS_DATA.filter((p) => p.domain === 'web-software').length;
+  const deployedCount = PROJECTS_DATA.filter((p) => Boolean(p.liveUrl)).length;
 
   return (
     <section
@@ -23,18 +25,18 @@ export const ProjectsSection: React.FC = () => {
       className="py-20 sm:py-28 bg-brand-white dark:bg-brand-darkSurface border-y border-brand-primary/10 dark:border-brand-darkBorder"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-          <div className="max-w-2xl">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div className="max-w-2xl [&>div]:mb-0">
             <SectionHeading
               badge="Réalisations Techniques"
               title="Projets en Data Engineering, Machine Learning et Génie Logiciel"
-              subtitle="Chaque projet répond à une problématique concrète d’exploitation de données, de prédiction statistique ou d’architecture applicative."
+              subtitle={`Ensemble des ${PROJECTS_DATA.length} projets finalisés et fonctionnels — dont ${deployedCount} accessibles directement en ligne — répondant à des problématiques concrètes de données, d’IA et d’architecture applicative.`}
             />
           </div>
 
           {/* Filtres par pôle */}
           <div
-            className="flex flex-wrap items-center gap-2 mb-12"
+            className="flex flex-wrap items-center gap-2 shrink-0"
             role="tablist"
             aria-label="Filtrer les projets par domaine"
           >
@@ -75,7 +77,7 @@ export const ProjectsSection: React.FC = () => {
                   : 'bg-brand-cream dark:bg-brand-darkBg text-brand-charcoal/80 dark:text-brand-cream/80 border border-brand-primary/15 dark:border-brand-darkBorder hover:border-brand-secondary'
               }`}
             >
-              Web &amp; Architecture ({webCount})
+              Web, Mobile &amp; Architecture ({webCount})
             </button>
           </div>
         </div>
@@ -83,40 +85,48 @@ export const ProjectsSection: React.FC = () => {
         {/* Grille des cartes de projets */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {filteredProjects.map((project, index) => (
-            <ProjectCard
+            <RevealOnScroll
               key={project.id}
-              project={project}
-              featured={activeFilter === 'all' && index === 0}
-            />
+              delayMs={Math.min(index * 70, 280)}
+              className={activeFilter === 'all' && index === 0 ? 'lg:col-span-2 flex' : 'flex'}
+            >
+              <ProjectCard
+                project={project}
+                featured={activeFilter === 'all' && index === 0}
+              />
+            </RevealOnScroll>
           ))}
         </div>
 
         {/* Bandeau d'accès au profil GitHub global */}
-        <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-brand-primary text-brand-cream flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-elevated">
-          <div className="space-y-1.5">
-            <p className="font-mono text-xs uppercase tracking-wider text-brand-orange font-semibold">
-              Open Source &amp; Dépôts Académiques
-            </p>
-            <h3 className="text-lg sm:text-xl font-extrabold">
-              Retrouvez l’ensemble de mes travaux et évolutions sur GitHub
-            </h3>
-            <p className="text-xs sm:text-sm text-brand-cream/80 max-w-xl">
-              Les dépôts de mes projets académiques et personnels sont progressivement documentés
-              et publiés sur mon compte GitHub officiel.
-            </p>
-          </div>
+        <RevealOnScroll delayMs={100}>
+          <div className="mt-14 p-6 sm:p-9 rounded-2xl bg-brand-primary text-brand-cream flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-elevated border border-brand-secondary/40">
+            <div className="space-y-2">
+              <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-brand-orange font-bold">
+                <Layers className="w-3.5 h-3.5" />
+                <span>Code Source &amp; Architecture Documentée</span>
+              </p>
+              <h3 className="text-lg sm:text-2xl font-extrabold tracking-tight">
+                Explorez l’ensemble de mes dépôts sur GitHub
+              </h3>
+              <p className="text-xs sm:text-sm text-brand-cream/80 max-w-xl leading-relaxed">
+                Tous mes projets présentés sont fonctionnels, versionnés et documentés avec leurs
+                architectures, jeux de données et instructions d’exécution sur mon profil GitHub.
+              </p>
+            </div>
 
-          <a
-            href={PROFILE_DATA.contact.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl text-sm font-bold bg-brand-orange text-brand-charcoal hover:bg-brand-orange/90 transition-all shrink-0 shadow-sm"
-          >
-            <Github className="w-4 h-4" />
-            <span>Voir mon GitHub ({PROFILE_DATA.contact.githubHandle})</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
-        </div>
+            <a
+              href={PROFILE_DATA.contact.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl text-sm font-bold bg-brand-orange text-brand-charcoal hover:bg-brand-orange/90 transition-all shrink-0 shadow-sm hover:-translate-y-0.5"
+            >
+              <Github className="w-4 h-4" />
+              <span>Voir mon GitHub ({PROFILE_DATA.contact.githubHandle})</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </RevealOnScroll>
       </div>
     </section>
   );

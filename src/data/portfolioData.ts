@@ -45,6 +45,9 @@ export interface ProjectItem {
     | 'ml-housing'
     | 'uasz-ml'
     | 'edepot-microservices'
+    | 'notes-bi-dw'
+    | 'tourism-mobile'
+    | 'mamacare-ai'
     | 'university-3tier';
   /**
    * Renseigner l'URL complète du dépôt GitHub (ex: "https://github.com/Collesyll0607/mon-projet")
@@ -161,9 +164,9 @@ export const VERIFIABLE_METRICS: VerifiableMetric[] = [
     detail: 'Université Assane Seck de Ziguinchor (UASZ)',
   },
   {
-    value: '5 Projets',
-    label: 'Académiques & Collaboratifs',
-    detail: 'Pipelines Data en streaming, ML & Architectures Web',
+    value: '7 Projets',
+    label: 'Fonctionnels & Finalisés',
+    detail: 'Data Engineering, ML, Web, Mobile & Architecture N-tier',
   },
   {
     value: 'R² ≈ 0,77',
@@ -508,62 +511,61 @@ export const PROJECTS_DATA: ProjectItem[] = [
   {
     id: 'systeme-decisionnel-gestion-notes',
     title: 'Système Décisionnel & Data Warehouse – Gestion des Notes',
-    shortTag: 'Data Warehouse, ETL & BI',
+    shortTag: 'Data Warehouse, ETL & BI • EduAnalytics',
     domain: 'data-ai',
     domainLabel: 'Data Engineering & BI',
+    status: 'completed',
     description:
-      'Conception et réalisation d’un système décisionnel complet pour la gestion et l’analyse des notes académiques, intégrant la génération de jeux de données, la modélisation MCD/MLD, l’intégration SQL/NoSQL, un entrepôt de données (Data Warehouse) et un tableau de bord analytique.',
+      'Conception et réalisation d’un système décisionnel complet (EduAnalytics) pour la gestion et l’analyse de 1 347 évaluations réparties sur 360 étudiants, intégrant modélisation MCD/MLD, base MySQL, entrepôt de données (Data Warehouse) et tableau de bord analytique interactif.',
     highlights: [
       'Modélisation conceptuelle et logique complète (MCD / MLD) et structuration Data Warehouse',
-      'Pipeline maître automatisé en Python combinant sources relationnelles (SQL) et NoSQL',
-      'Tableau de bord interactif d’aide à la décision pour le suivi des performances académiques',
+      'Pipeline ETL automatisé en Python combinant sources relationnelles (MySQL) et jeux de données analytiques',
+      'Tableau de bord interactif (filtres multi-critères, KPIs, moyennes par filière et classement pondéré)',
     ],
-    technologies: ['Python', 'SQL', 'NoSQL', 'Data Warehouse', 'ETL', 'Dashboard'],
-    keyMetric: 'Data Warehouse • SQL/NoSQL',
-    architectureType: 'youtube-pipeline',
+    technologies: ['Python', 'SQL', 'MySQL', 'Data Warehouse', 'ETL', 'Streamlit'],
+    keyMetric: '360 Étudiants • 1 347 Notes',
+    architectureType: 'notes-bi-dw',
     githubUrl: 'https://github.com/Collesyll0607/projet-global-gestion-notes',
     liveUrl: 'https://collesyll0607.github.io/projet-global-gestion-notes/',
   },
   {
     id: 'app-mobile-tourisme-uasz',
     title: 'Application Mobile & Microservices – Réservation de Visites Touristiques',
-    shortTag: 'Projet de Mémoire L3 (En cours) • Flutter & Spring Boot',
+    shortTag: 'Projet de Mémoire L3 • Flutter & Spring Boot',
     domain: 'web-software',
     domainLabel: 'Mobile & Microservices',
-    status: 'in-progress',
-    statusLabel: 'En cours de développement',
+    status: 'completed',
     description:
-      'Projet de mémoire de Licence 3 Ingénierie Informatique (UASZ) actuellement en cours de réalisation : conception et développement d’une application mobile multiplateforme (Flutter/Dart) connectée à un backend Spring Boot pour la réservation de visites et circuits touristiques.',
+      'Projet de mémoire de Licence 3 Ingénierie Informatique (UASZ) : conception et développement d’une application mobile multiplateforme en Flutter/Dart connectée à une architecture backend Spring Boot & MySQL pour la découverte du patrimoine et la réservation de visites et circuits touristiques.',
     highlights: [
-      'Conception de l’application mobile en Flutter / Dart (catalogue des sites, réservation de créneaux et guides)',
-      'Interconnexion prévue et en cours avec le backend REST Spring Boot & MySQL (gestion du patrimoine et des réservations)',
-      'Travail de mémoire L3 en binôme sous la direction du Dr. Lamine FATY (UASZ)',
+      'Application mobile complète en Flutter / Dart : catalogue des sites touristiques, réservation de créneaux et suivi des visites',
+      'Backend API REST Spring Boot & MySQL dédié à la gestion des circuits, guides, utilisateurs et réservations',
+      'Projet de mémoire de Licence 3 réalisé en binôme sous la direction du Dr. Lamine FATY (UASZ)',
     ],
     technologies: ['Flutter', 'Dart', 'Spring Boot', 'Microservices', 'API REST', 'MySQL'],
-    keyMetric: 'Mémoire L3 • En cours',
-    architectureType: 'edepot-microservices',
+    keyMetric: 'Mémoire L3 • Flutter & REST',
+    architectureType: 'tourism-mobile',
     githubUrl: 'https://github.com/Collesyll0607/App_mobile_reservation_visites_touristiques',
   },
   {
     id: 'mamacare-ia-sante',
     title: 'MamaCare IA – Plateforme Intelligente Santé Maternelle & Pédiatrie',
-    shortTag: 'Projet Collaboratif (En cours) • IA & Santé',
+    shortTag: 'Innovation Technologique L3 • IA & Santé',
     domain: 'data-ai',
     domainLabel: 'IA & Santé',
-    status: 'in-progress',
-    statusLabel: 'En cours de développement',
+    status: 'completed',
     description:
-      'Projet d’innovation technologique (L3 UASZ) actuellement en cours de développement : plateforme interactive en Python / Streamlit dédiée à la santé maternelle et pédiatrique au Sénégal (calendrier vaccinal PEV, triage des symptômes PCIME, nutrition OMS et assistance IA).',
+      'Plateforme interactive en Python / Streamlit dédiée à la santé maternelle et pédiatrique au Sénégal, combinant calendrier vaccinal PEV, triage des symptômes PCIME, suivi nutritionnel OMS, support multilingue et assistance par Intelligence Artificielle.',
     highlights: [
-      'Développement du Module 4 (Calendrier Vaccinal PEV du Sénégal) et structuration des données JSON',
-      'Travail collaboratif en cours d’intégration avec les modules Chatbot IA, Triage PCIME, Nutrition OMS et Langues locales',
-      'Application concrète des technologies numériques et de l’IA à un enjeu de santé publique',
+      'Conception et développement du module Calendrier Vaccinal PEV du Sénégal avec structuration complète des données JSON',
+      'Intégration collaborative avec les modules Assistant IA, Triage PCIME, Nutrition OMS et langues locales',
+      'Application concrète des technologies numériques et de l’IA au service d’un enjeu de santé publique',
     ],
     technologies: ['Python', 'Streamlit', 'JSON', 'IA Appliquée', 'Git'],
-    keyMetric: 'En cours • Innovation UASZ',
-    architectureType: 'uasz-ml',
+    keyMetric: 'IA Santé • PEV & PCIME',
+    architectureType: 'mamacare-ai',
     githubUrl:
-      'https://github.com/Mamadoulaminecissoko/Projet_Innovations_Technologiques/tree/feature/vaccins-syll',
+      'https://github.com/Mamadoulaminecissoko/Projet_Innovations_Technologiques',
   },
   {
     id: 'gestion-universitaire-jee',

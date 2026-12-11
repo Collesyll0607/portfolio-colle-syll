@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { ABOUT_CONTENT, PROFILE_DATA, VERIFIABLE_METRICS } from '../data/portfolioData';
 import { SectionHeading } from '../components/SectionHeading';
+import { RevealOnScroll } from '../components/RevealOnScroll';
 
 export const AboutSection: React.FC = () => {
   const pillarIcons = [Database, BrainCircuit, Code, Users];
@@ -179,28 +180,30 @@ export const AboutSection: React.FC = () => {
         </div>
 
         {/* Repères factuels et vérifiables */}
-        <div className="mt-14 pt-10 border-t border-brand-primary/10 dark:border-brand-darkBorder">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {VERIFIABLE_METRICS.map((metric) => (
-              <div
-                key={metric.label}
-                className="p-5 rounded-2xl bg-brand-cream dark:bg-brand-darkBg border border-brand-primary/12 dark:border-brand-darkBorder flex flex-col justify-between"
-              >
-                <span className="font-mono text-2xl sm:text-3xl font-extrabold text-brand-primary dark:text-brand-orange">
-                  {metric.value}
-                </span>
-                <div className="mt-2">
-                  <p className="font-bold text-sm text-brand-charcoal dark:text-brand-cream">
-                    {metric.label}
-                  </p>
-                  <p className="text-xs text-brand-charcoal/70 dark:text-brand-cream/70 mt-0.5">
-                    {metric.detail}
-                  </p>
+        <RevealOnScroll delayMs={100}>
+          <div className="mt-14 pt-10 border-t border-brand-primary/10 dark:border-brand-darkBorder">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {VERIFIABLE_METRICS.map((metric) => (
+                <div
+                  key={metric.label}
+                  className="p-5 rounded-2xl bg-brand-cream dark:bg-brand-darkBg border border-brand-primary/12 dark:border-brand-darkBorder border-t-2 border-t-brand-orange/70 hover:shadow-soft hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between"
+                >
+                  <span className="font-mono text-2xl sm:text-3xl font-extrabold text-brand-primary dark:text-brand-orange">
+                    {metric.value}
+                  </span>
+                  <div className="mt-2">
+                    <p className="font-bold text-sm text-brand-charcoal dark:text-brand-cream">
+                      {metric.label}
+                    </p>
+                    <p className="text-xs text-brand-charcoal/70 dark:text-brand-cream/70 mt-0.5">
+                      {metric.detail}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        </RevealOnScroll>
       </div>
     </section>
   );

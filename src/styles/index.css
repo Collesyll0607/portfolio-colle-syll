@@ -70,6 +70,23 @@
   animation: dashFlow 2.2s linear infinite;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .animate-data-flow {
+    animation: none;
+  }
+}
+
+/* Sélection de texte élégante */
+::selection {
+  background-color: rgba(232, 137, 69, 0.28);
+  color: #123B2A;
+}
+
+.dark ::selection {
+  background-color: rgba(232, 137, 69, 0.35);
+  color: #F8F7F2;
+}
+
 /* Barre de défilement personnalisée élégante */
 ::-webkit-scrollbar {
   width: 9px;

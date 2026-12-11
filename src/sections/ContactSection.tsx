@@ -236,8 +236,8 @@ export const ContactSection: React.FC = () => {
                   <ExternalLink className="w-4 h-4 text-brand-orange shrink-0" />
                 </a>
 
-                {/* LinkedIn (configurable) */}
-                {PROFILE_DATA.contact.linkedin ? (
+                {/* LinkedIn (affiché automatiquement dès qu'une URL est renseignée) */}
+                {PROFILE_DATA.contact.linkedin && (
                   <a
                     href={PROFILE_DATA.contact.linkedin}
                     target="_blank"
@@ -259,21 +259,6 @@ export const ContactSection: React.FC = () => {
                     </div>
                     <ExternalLink className="w-4 h-4 text-brand-orange shrink-0" />
                   </a>
-                ) : (
-                  <div className="p-3.5 rounded-xl bg-brand-secondary/25 border border-brand-cream/10 flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-brand-primary/70 text-brand-cream flex items-center justify-center shrink-0">
-                      <Linkedin className="w-5 h-5 text-brand-orange/80" />
-                    </div>
-                    <div>
-                      <span className="text-[11px] font-mono uppercase tracking-wider text-brand-cream/70 block">
-                        LinkedIn
-                      </span>
-                      <span className="text-xs text-brand-cream/80">
-                        Profil LinkedIn (lien configurable dans{' '}
-                        <code className="font-mono text-brand-orange">portfolioData.ts</code>)
-                      </span>
-                    </div>
-                  </div>
                 )}
 
                 {/* Localisation */}

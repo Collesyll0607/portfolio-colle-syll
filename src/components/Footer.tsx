@@ -99,7 +99,7 @@ export const Footer: React.FC = () => {
                   <span>GitHub ({PROFILE_DATA.contact.githubHandle})</span>
                 </a>
               </li>
-              {PROFILE_DATA.contact.linkedin ? (
+              {PROFILE_DATA.contact.linkedin && (
                 <li>
                   <a
                     href={PROFILE_DATA.contact.linkedin}
@@ -110,11 +110,6 @@ export const Footer: React.FC = () => {
                     <Linkedin className="w-4 h-4 text-brand-orange shrink-0" />
                     <span>LinkedIn</span>
                   </a>
-                </li>
-              ) : (
-                <li className="inline-flex items-center gap-2 text-brand-cream/60 text-xs">
-                  <Linkedin className="w-4 h-4 text-brand-orange/70 shrink-0" />
-                  <span>LinkedIn (configurable dans portfolioData.ts)</span>
                 </li>
               )}
             </ul>

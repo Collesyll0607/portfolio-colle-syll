@@ -13,13 +13,17 @@ export const HeroSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Colonne Texte & Appel à l'action (7 colonnes sur grand écran) */}
           <div className="lg:col-span-7 space-y-6">
-            {/* Badges de contexte académique et spécialisation */}
+            {/* Badges de contexte académique et disponibilité */}
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-brand-primary text-brand-cream shadow-sm">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                Ouverte aux opportunités • Data &amp; IA
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium bg-brand-white/90 dark:bg-brand-darkSurface text-brand-charcoal dark:text-brand-cream border border-brand-primary/15 dark:border-brand-darkBorder">
                 <GraduationCap className="w-3.5 h-3.5 text-brand-orange" />
                 {PROFILE_DATA.degree} • UASZ
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium bg-brand-white dark:bg-brand-darkSurface text-brand-charcoal dark:text-brand-cream border border-brand-primary/15 dark:border-brand-darkBorder">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium bg-brand-white/90 dark:bg-brand-darkSurface text-brand-charcoal dark:text-brand-cream border border-brand-primary/15 dark:border-brand-darkBorder">
                 <MapPin className="w-3.5 h-3.5 text-brand-secondary dark:text-emerald-400" />
                 {PROFILE_DATA.locationDisplay}
               </span>

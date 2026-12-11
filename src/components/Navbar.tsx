@@ -9,12 +9,17 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ isDark, onToggleTheme }) => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('#accueil');
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
+
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      setScrollProgress(progress);
 
       const sectionIds = NAV_ITEMS.map((item) => item.href.replace('#', ''));
       const scrollPosition = window.scrollY + 160;
@@ -42,10 +47,16 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, onToggleTheme }) => {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-brand-cream/90 dark:bg-brand-darkBg/90 backdrop-blur-md border-b border-brand-primary/10 dark:border-brand-darkBorder shadow-soft py-3'
+          ? 'bg-brand-cream/92 dark:bg-brand-darkBg/92 backdrop-blur-lg border-b border-brand-primary/10 dark:border-brand-darkBorder shadow-soft py-3'
           : 'bg-transparent py-4 sm:py-5'
       }`}
     >
+      {/* Barre de progression de lecture discrète */}
+      <div
+        aria-hidden="true"
+        className="absolute top-0 left-0 h-[2.5px] bg-gradient-to-r from-brand-primary via-brand-secondary to-brand-orange transition-[width] duration-150 ease-out"
+        style={{ width: `${scrollProgress}%` }}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav
           className="flex items-center justify-between"
