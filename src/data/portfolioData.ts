@@ -91,7 +91,7 @@ export const PROFILE_DATA = {
      * Renseignez votre URL LinkedIn complète dès qu'elle est prête :
      * ex. 'https://www.linkedin.com/in/colle-syll/'
      */
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/in/coll%C3%A9-syll-423b13338/',
     ctaText:
       'Vous avez un projet, une opportunité de stage ou souhaitez échanger autour de la technologie ? Contactons-nous.',
   },
