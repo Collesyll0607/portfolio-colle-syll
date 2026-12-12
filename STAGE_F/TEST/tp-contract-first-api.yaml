@@ -1,0 +1,325 @@
+openapi: 3.1.0
+
+info:
+
+  title: API de gestion du patrimoine
+
+  version: 1.0.0
+
+  description: Contrat REST pour gérer les patrimoines touristiques et culturels.
+
+servers:
+
+  - url: http://localhost:8080
+
+    description: Serveur local de développement
+
+tags:
+
+  - name: Patrimoines
+
+paths:
+
+  /api/v1/patrimoines:
+
+    get:
+
+      tags: [Patrimoines]
+
+      operationId: listerPatrimoines
+
+      summary: Lister les patrimoines
+
+      responses:
+
+        '200':
+
+          description: Liste des patrimoines
+
+          content:
+
+            application/json:
+
+              schema:
+
+                type: array
+
+                items: {$ref: '#/components/schemas/Patrimoine'}
+
+        '500': {$ref: '#/components/responses/ErreurInterne'}
+
+    post:
+
+      tags: [Patrimoines]
+
+      operationId: creerPatrimoine
+
+      summary: Créer un patrimoine
+
+      requestBody:
+
+        required: true
+
+        content:
+
+          application/json:
+
+            schema: {$ref: '#/components/schemas/PatrimoineCreation'}
+
+            example:
+
+              nom: Maison historique
+
+              description: Bâtiment patrimonial ouvert aux visiteurs.
+
+              historique: Édifice lié à l’histoire locale.
+
+              adresse: Île de Gorée, Dakar, Sénégal
+
+              capacite: 80
+
+      responses:
+
+        '201':
+
+          description: Patrimoine créé
+
+          headers:
+
+            Location:
+
+              description: URI de la ressource créée
+
+              schema: {type: string, format: uri-reference}
+
+          content:
+
+            application/json:
+
+              schema: {$ref: '#/components/schemas/Patrimoine'}
+
+        '400': {$ref: '#/components/responses/RequeteInvalide'}
+
+        '500': {$ref: '#/components/responses/ErreurInterne'}
+
+  /api/v1/patrimoines/{id}:
+
+    parameters:
+
+      - name: id
+
+        in: path
+
+        required: true
+
+        description: Identifiant du patrimoine
+
+        schema: {type: integer, format: int64, minimum: 1}
+
+    get:
+
+      tags: [Patrimoines]
+
+      operationId: consulterPatrimoine
+
+      summary: Consulter un patrimoine par son identifiant
+
+      responses:
+
+        '200':
+
+          description: Patrimoine trouvé
+
+          content:
+
+            application/json:
+
+              schema: {$ref: '#/components/schemas/Patrimoine'}
+
+        '400': {$ref: '#/components/responses/RequeteInvalide'}
+
+        '404': {$ref: '#/components/responses/RessourceIntrouvable'}
+
+        '500': {$ref: '#/components/responses/ErreurInterne'}
+
+    put:
+
+      tags: [Patrimoines]
+
+      operationId: modifierPatrimoine
+
+      summary: Remplacer les données modifiables d’un patrimoine
+
+      requestBody:
+
+        required: true
+
+        content:
+
+          application/json:
+
+            schema: {$ref: '#/components/schemas/PatrimoineModification'}
+
+            example:
+
+              nom: Maison historique restaurée
+
+              description: Bâtiment restauré et ouvert au public.
+
+              historique: Édifice lié à l’histoire locale.
+
+              adresse: Île de Gorée, Dakar, Sénégal
+
+              capacite: 100
+
+      responses:
+
+        '200':
+
+          description: Patrimoine mis à jour
+
+          content:
+
+            application/json:
+
+              schema: {$ref: '#/components/schemas/Patrimoine'}
+
+        '400': {$ref: '#/components/responses/RequeteInvalide'}
+
+        '404': {$ref: '#/components/responses/RessourceIntrouvable'}
+
+        '500': {$ref: '#/components/responses/ErreurInterne'}
+
+    delete:
+
+      tags: [Patrimoines]
+
+      operationId: supprimerPatrimoine
+
+      summary: Supprimer un patrimoine
+
+      responses:
+
+        '204': {description: Supprimé avec succès, sans corps de réponse}
+
+        '400': {$ref: '#/components/responses/RequeteInvalide'}
+
+        '404': {$ref: '#/components/responses/RessourceIntrouvable'}
+
+        '500': {$ref: '#/components/responses/ErreurInterne'}
+
+components:
+
+  schemas:
+
+    Patrimoine:
+
+      type: object
+
+      additionalProperties: false
+
+      required: [id, nom, adresse, capacite]
+
+      properties:
+
+        id: {type: integer, format: int64, readOnly: true, minimum: 1, example: 1}
+
+        nom: {type: string, minLength: 1, maxLength: 150, example: Maison historique}
+
+        description: {type: [string, 'null'], maxLength: 3000}
+
+        historique: {type: [string, 'null'], maxLength: 5000}
+
+        adresse: {type: string, minLength: 1, maxLength: 300}
+
+        capacite: {type: integer, minimum: 0, example: 80}
+
+    PatrimoineCreation:
+
+      type: object
+
+      additionalProperties: false
+
+      required: [nom, adresse, capacite]
+
+      properties:
+
+        nom: {type: string, minLength: 1, maxLength: 150}
+
+        description: {type: [string, 'null'], maxLength: 3000}
+
+        historique: {type: [string, 'null'], maxLength: 5000}
+
+        adresse: {type: string, minLength: 1, maxLength: 300}
+
+        capacite: {type: integer, minimum: 0}
+
+    PatrimoineModification:
+
+      type: object
+
+      additionalProperties: false
+
+      required: [nom, adresse, capacite]
+
+      properties:
+
+        nom: {type: string, minLength: 1, maxLength: 150}
+
+        description: {type: [string, 'null'], maxLength: 3000}
+
+        historique: {type: [string, 'null'], maxLength: 5000}
+
+        adresse: {type: string, minLength: 1, maxLength: 300}
+
+        capacite: {type: integer, minimum: 0}
+
+    Erreur:
+
+      type: object
+
+      required: [code, message]
+
+      properties:
+
+        code: {type: string, example: RESSOURCE_INTROUVABLE}
+
+        message: {type: string, example: Aucun patrimoine ne correspond à cet identifiant.}
+
+  responses:
+
+    RequeteInvalide:
+
+      description: Paramètres ou données invalides
+
+      content:
+
+        application/json:
+
+          schema: {$ref: '#/components/schemas/Erreur'}
+
+          example: {code: REQUETE_INVALIDE, message: La capacité doit être supérieure ou égale à zéro.}
+
+    RessourceIntrouvable:
+
+      description: Patrimoine inexistant
+
+      content:
+
+        application/json:
+
+          schema: {$ref: '#/components/schemas/Erreur'}
+
+          example: {code: RESSOURCE_INTROUVABLE, message: Aucun patrimoine ne correspond à cet identifiant.}
+
+    ErreurInterne:
+
+      description: Erreur interne du serveur
+
+      content:
+
+        application/json:
+
+          schema: {$ref: '#/components/schemas/Erreur'}
+
+          example: {code: ERREUR_INTERNE, message: Une erreur interne est survenue.}

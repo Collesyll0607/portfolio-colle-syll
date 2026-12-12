@@ -3,6 +3,8 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
+  ChevronDown,
+  ChevronUp,
   Code2,
   ExternalLink,
   Github,
@@ -28,8 +30,16 @@ const SHORT_TAB_LABELS: Record<string, string> = {
 
 export const ProjectsSection: React.FC = () => {
   const [activeId, setActiveId] = useState<string>(FLAGSHIP_PROJECTS[0].id);
+  const [showCaseStudy, setShowCaseStudy] = useState<boolean>(false);
+  const [showMoreProjects, setShowMoreProjects] = useState<boolean>(false);
+
   const activeProject =
     FLAGSHIP_PROJECTS.find((p) => p.id === activeId) || FLAGSHIP_PROJECTS[0];
+
+  const handleSelectProject = (id: string) => {
+    setActiveId(id);
+    setShowCaseStudy(false);
+  };
 
   return (
     <section
@@ -37,11 +47,11 @@ export const ProjectsSection: React.FC = () => {
       className="py-20 sm:py-28 bg-canvas dark:bg-dark-canvas border-b border-hairline dark:border-dark-border"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        {/* Conteneur Bento Showcase blanc épuré (Style Référence 3) */}
+        {/* Conteneur Bento Showcase blanc épuré */}
         <RevealOnScroll>
           <div className="rounded-3xl bg-surface dark:bg-dark-surface border border-hairline dark:border-dark-border p-6 sm:p-10 lg:p-12 shadow-bento">
-            {/* En-tête avec barre verticale d'accent (Style Référence 3 : | Our Work Speaks For Itself) */}
-            <div className="max-w-2xl mb-10">
+            {/* En-tête */}
+            <div className="max-w-2xl mb-8">
               <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted dark:text-dark-muted mb-2">
                 Réalisations sélectionnées
               </p>
@@ -54,13 +64,9 @@ export const ProjectsSection: React.FC = () => {
                   Mes projets parlent d&apos;eux-mêmes
                 </h2>
               </div>
-              <p className="mt-3.5 text-sm sm:text-base text-ink-secondary dark:text-dark-secondary leading-relaxed">
-                Chaque réalisation répond à une problématique concrète — du transport agricole en
-                Casamance à la prévention santé, jusqu&apos;aux pipelines Data et au Machine Learning.
-              </p>
             </div>
 
-            {/* Barre Showcase + Switcher de projets en pilules (Style Référence 3) */}
+            {/* Barre Showcase + Switcher de projets */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-hairline dark:border-dark-border">
               <div>
                 <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-muted dark:text-dark-muted">
@@ -80,7 +86,6 @@ export const ProjectsSection: React.FC = () => {
                 </div>
               </div>
 
-              {/* Switcher interactif des 4 projets phares */}
               <div
                 className="flex flex-wrap items-center gap-1.5"
                 role="tablist"
@@ -94,7 +99,7 @@ export const ProjectsSection: React.FC = () => {
                       type="button"
                       role="tab"
                       aria-selected={isActive}
-                      onClick={() => setActiveId(project.id)}
+                      onClick={() => handleSelectProject(project.id)}
                       className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
                         isActive
                           ? 'bg-[#128C63] text-white shadow-sm'
@@ -108,11 +113,10 @@ export const ProjectsSection: React.FC = () => {
               </div>
             </div>
 
-            {/* GRILLE BENTO 2 RANGÉES (EXACTEMENT COMME RÉFÉRENCE 3) */}
+            {/* VUE SYNTHÉTIQUE ÉPURÉE (affichée par défaut) */}
             <div key={activeProject.id} className="space-y-5">
-              {/* RANGÉE 1 : Carte Visuel (5 cols) + Carte Problème & Solution (7 cols) */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                {/* Bento Card 1A : Identité & Architecture visuelle */}
+                {/* Carte Visuel (5 cols) */}
                 <div className="lg:col-span-5 rounded-2xl bg-canvas/80 dark:bg-dark-canvas border border-hairline dark:border-dark-border p-5 sm:p-6 flex flex-col justify-between">
                   <div className="flex items-center justify-between gap-2 mb-4">
                     <div className="flex items-center gap-2.5">
@@ -133,7 +137,7 @@ export const ProjectsSection: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Bento Card 1B : Présentation, Problème & Solution */}
+                {/* Carte Synthèse concise + Stack + Lire la suite (7 cols) */}
                 <div className="lg:col-span-7 rounded-2xl bg-canvas/80 dark:bg-dark-canvas border border-hairline dark:border-dark-border p-6 sm:p-7 flex flex-col justify-between">
                   <div>
                     <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-forest-secondary dark:text-emerald-400">
@@ -146,81 +150,114 @@ export const ProjectsSection: React.FC = () => {
                       {activeProject.shortDescription}
                     </p>
 
-                    <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="p-4 rounded-xl bg-surface dark:bg-dark-surface border border-hairline dark:border-dark-border">
-                        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted dark:text-dark-muted mb-1.5">
-                          Problème adressé
-                        </p>
-                        <p className="text-xs sm:text-[13px] text-ink-secondary dark:text-dark-secondary leading-relaxed">
-                          {activeProject.problem}
-                        </p>
-                      </div>
-
-                      <div className="p-4 rounded-xl bg-surface dark:bg-dark-surface border border-hairline dark:border-dark-border">
-                        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-forest-secondary dark:text-emerald-400 mb-1.5">
-                          Solution développée
-                        </p>
-                        <p className="text-xs sm:text-[13px] text-ink-secondary dark:text-dark-secondary leading-relaxed">
-                          {activeProject.solution}
-                        </p>
-                      </div>
+                    {/* Stack technique concise */}
+                    <div className="mt-5 flex flex-wrap gap-1.5">
+                      {activeProject.technologies.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-surface dark:bg-dark-surface text-ink dark:text-dark-ink border border-hairline dark:border-dark-border"
+                        >
+                          {tech}
+                        </span>
+                      ))}
                     </div>
+
+                    {activeProject.ethicalNote && (
+                      <div className="mt-4 flex items-start gap-2.5 p-3 rounded-xl bg-surface dark:bg-dark-surface border border-forest/20 dark:border-dark-border text-xs text-ink-secondary dark:text-dark-secondary">
+                        <ShieldCheck className="w-4 h-4 text-[#128C63] shrink-0 mt-0.5" />
+                        <p className="leading-relaxed">{activeProject.ethicalNote}</p>
+                      </div>
+                    )}
                   </div>
 
-                  {activeProject.ethicalNote && (
-                    <div className="mt-4 flex items-start gap-2.5 p-3.5 rounded-xl bg-surface dark:bg-dark-surface border border-forest/20 dark:border-dark-border text-xs text-ink-secondary dark:text-dark-secondary">
-                      <ShieldCheck className="w-4 h-4 text-[#128C63] shrink-0 mt-0.5" />
-                      <p className="leading-relaxed">{activeProject.ethicalNote}</p>
-                    </div>
-                  )}
+                  {/* Bouton Lire la suite pour déplier l'étude de cas complète */}
+                  <div className="mt-6 pt-4 border-t border-hairline dark:border-dark-border flex flex-wrap items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setShowCaseStudy((prev) => !prev)}
+                      aria-expanded={showCaseStudy}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest dark:text-emerald-400 hover:text-forest-secondary transition-colors"
+                    >
+                      <span>
+                        {showCaseStudy
+                          ? 'Masquer les détails du projet'
+                          : 'Lire la suite (problème, solution & contribution)'}
+                      </span>
+                      {showCaseStudy ? (
+                        <ChevronUp className="w-4 h-4" />
+                      ) : (
+                        <ChevronDown className="w-4 h-4" />
+                      )}
+                    </button>
+                  </div>
                 </div>
               </div>
 
-              {/* RANGÉE 2 : 3 Cartes Bento égales (Contribution · Fonctionnalités · Stack) */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                {/* Bento Card 2A : Contribution */}
-                <div className="rounded-2xl bg-canvas/80 dark:bg-dark-canvas border border-hairline dark:border-dark-border p-5 sm:p-6 flex flex-col justify-between">
-                  <div className="rounded-xl bg-[#128C63] text-white p-4 mb-5">
-                    <div className="flex items-center justify-between text-xs font-mono opacity-85 mb-1">
-                      <span>Rôle technique</span>
-                      <Code2 className="w-4 h-4" />
+              {/* DÉTAILS COMPLETS (dépliés au clic sur "Lire la suite") */}
+              {showCaseStudy && (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-1">
+                  {/* Problème & Solution */}
+                  <div className="rounded-2xl bg-canvas/80 dark:bg-dark-canvas border border-hairline dark:border-dark-border p-5 sm:p-6 space-y-4">
+                    <div className="flex items-center justify-between">
+                      <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted dark:text-dark-muted">
+                        Contexte &amp; Approche
+                      </p>
+                      <Sparkles className="w-4 h-4 text-[#128C63]" />
                     </div>
-                    <p className="font-display font-bold text-base">
-                      {activeProject.category === 'fullstack'
-                        ? 'Frontend & Backend'
-                        : activeProject.id === 'mamacare-ia'
-                        ? 'Frontend, Backend & Tests'
-                        : activeProject.id === 'youtube-pipeline'
-                        ? 'Architecture Pipeline & BI'
-                        : 'Modélisation ML & Gradio'}
-                    </p>
+                    <div>
+                      <h5 className="font-display text-sm font-bold text-ink dark:text-dark-ink">
+                        Problème adressé
+                      </h5>
+                      <p className="mt-1 text-xs sm:text-[13px] text-ink-secondary dark:text-dark-secondary leading-relaxed">
+                        {activeProject.problem}
+                      </p>
+                    </div>
+                    <div className="pt-3 border-t border-hairline dark:border-dark-border">
+                      <h5 className="font-display text-sm font-bold text-forest-secondary dark:text-emerald-400">
+                        Solution développée
+                      </h5>
+                      <p className="mt-1 text-xs sm:text-[13px] text-ink-secondary dark:text-dark-secondary leading-relaxed">
+                        {activeProject.solution}
+                      </p>
+                    </div>
                   </div>
 
-                  <div>
-                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted dark:text-dark-muted">
-                      Ma contribution
-                    </p>
-                    <h5 className="mt-1 font-display text-base font-bold text-ink dark:text-dark-ink">
-                      Implémentation concrète
-                    </h5>
-                    <p className="mt-2 text-xs sm:text-[13px] text-ink-secondary dark:text-dark-secondary leading-relaxed">
-                      {activeProject.contribution}
-                    </p>
-                  </div>
-                </div>
+                  {/* Contribution */}
+                  <div className="rounded-2xl bg-canvas/80 dark:bg-dark-canvas border border-hairline dark:border-dark-border p-5 sm:p-6 flex flex-col justify-between">
+                    <div className="rounded-xl bg-[#128C63] text-white p-4 mb-4">
+                      <div className="flex items-center justify-between text-xs font-mono opacity-85 mb-1">
+                        <span>Rôle technique</span>
+                        <Code2 className="w-4 h-4" />
+                      </div>
+                      <p className="font-display font-bold text-base">
+                        {activeProject.category === 'fullstack'
+                          ? 'Frontend & Backend'
+                          : activeProject.id === 'mamacare-ia'
+                          ? 'Frontend, Backend & Tests'
+                          : activeProject.id === 'youtube-pipeline'
+                          ? 'Architecture Pipeline & BI'
+                          : 'Modélisation ML & Gradio'}
+                      </p>
+                    </div>
 
-                {/* Bento Card 2B : Fonctionnalités principales */}
-                <div className="rounded-2xl bg-canvas/80 dark:bg-dark-canvas border border-hairline dark:border-dark-border p-5 sm:p-6 flex flex-col justify-between">
-                  <div>
+                    <div>
+                      <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted dark:text-dark-muted">
+                        Ma contribution
+                      </p>
+                      <p className="mt-1.5 text-xs sm:text-[13px] text-ink-secondary dark:text-dark-secondary leading-relaxed">
+                        {activeProject.contribution}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Fonctionnalités clés */}
+                  <div className="rounded-2xl bg-canvas/80 dark:bg-dark-canvas border border-hairline dark:border-dark-border p-5 sm:p-6">
                     <div className="flex items-center justify-between mb-3">
                       <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted dark:text-dark-muted">
                         Fonctionnalités clés
                       </p>
                       <Layers className="w-4 h-4 text-[#128C63]" />
                     </div>
-                    <h5 className="font-display text-base font-bold text-ink dark:text-dark-ink mb-3">
-                      Ce que fait la solution
-                    </h5>
                     <ul className="space-y-2">
                       {activeProject.features.map((feature) => (
                         <li
@@ -234,72 +271,20 @@ export const ProjectsSection: React.FC = () => {
                     </ul>
                   </div>
                 </div>
-
-                {/* Bento Card 2C : Stack Technique & Accès */}
-                <div className="rounded-2xl bg-canvas/80 dark:bg-dark-canvas border border-hairline dark:border-dark-border p-5 sm:p-6 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted dark:text-dark-muted">
-                        Technologies vérifiées
-                      </p>
-                      <Sparkles className="w-4 h-4 text-[#128C63]" />
-                    </div>
-                    <h5 className="font-display text-base font-bold text-ink dark:text-dark-ink mb-3.5">
-                      Stack technique
-                    </h5>
-                    <div className="flex flex-wrap gap-1.5">
-                      {activeProject.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-surface dark:bg-dark-surface text-ink dark:text-dark-ink border border-hairline dark:border-dark-border"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="mt-5 pt-4 border-t border-hairline dark:border-dark-border flex flex-col gap-2">
-                    {activeProject.liveUrl && (
-                      <a
-                        href={activeProject.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-between px-3.5 py-2 rounded-lg text-xs font-semibold bg-surface dark:bg-dark-surface text-forest dark:text-emerald-400 border border-forest/20 dark:border-dark-border hover:border-forest transition-colors"
-                      >
-                        <span className="inline-flex items-center gap-1.5">
-                          <Globe className="w-3.5 h-3.5" />
-                          Ouvrir la démo en ligne
-                        </span>
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                    )}
-                    <a
-                      href={activeProject.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-between px-3.5 py-2 rounded-lg text-xs font-semibold bg-surface dark:bg-dark-surface text-ink dark:text-dark-ink border border-hairline dark:border-dark-border hover:border-forest/40 transition-colors"
-                    >
-                      <span className="inline-flex items-center gap-1.5">
-                        <Github className="w-3.5 h-3.5" />
-                        Consulter le dépôt GitHub
-                      </span>
-                      <ExternalLink className="w-3.5 h-3.5 opacity-60" />
-                    </a>
-                  </div>
-                </div>
-              </div>
+              )}
             </div>
 
-            {/* Barre d'action centrée en bas du Showcase (Style Référence 3 : Read case study | [View all >]) */}
+            {/* Barre d'actions centrée */}
             <div className="mt-8 pt-6 border-t border-hairline dark:border-dark-border flex flex-wrap items-center justify-center gap-4">
               <a
                 href={activeProject.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs sm:text-sm font-semibold text-ink-secondary dark:text-dark-secondary hover:text-forest dark:hover:text-emerald-400 transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-ink-secondary dark:text-dark-secondary hover:text-forest dark:hover:text-emerald-400 transition-colors"
               >
-                Code source GitHub
+                <Github className="w-4 h-4" />
+                <span>Code source GitHub</span>
+                <ExternalLink className="w-3.5 h-3.5 opacity-60" />
               </a>
 
               {activeProject.liveUrl && (
@@ -317,32 +302,41 @@ export const ProjectsSection: React.FC = () => {
           </div>
         </RevealOnScroll>
 
-        {/* Autres réalisations complémentaires */}
-        <RevealOnScroll delayMs={100}>
-          <div className="mt-14">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-              <div>
-                <p className="font-mono text-xs uppercase tracking-[0.14em] text-forest-secondary dark:text-emerald-400 font-semibold">
-                  Autres réalisations
-                </p>
-                <h3 className="mt-1 font-display text-xl font-bold text-ink dark:text-dark-ink">
-                  Projets complémentaires en BI, Mobile et Architecture
-                </h3>
-              </div>
+        {/* Bouton discret pour afficher les 3 autres réalisations complémentaires */}
+        <div className="mt-10 flex flex-col items-center">
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={() => setShowMoreProjects((prev) => !prev)}
+              aria-expanded={showMoreProjects}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-surface dark:bg-dark-surface text-ink dark:text-dark-ink border border-hairline dark:border-dark-border hover:border-forest/40 transition-colors"
+            >
+              <span>
+                {showMoreProjects
+                  ? 'Masquer les autres réalisations'
+                  : `Voir aussi ${SECONDARY_PROJECTS.length} autres réalisations`}
+              </span>
+              {showMoreProjects ? (
+                <ChevronUp className="w-4 h-4" />
+              ) : (
+                <ChevronDown className="w-4 h-4" />
+              )}
+            </button>
 
-              <a
-                href={PROFILE_DATA.contact.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest dark:text-emerald-400 hover:underline shrink-0"
-              >
-                <Github className="w-4 h-4" />
-                <span>Tous les dépôts GitHub</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
-            </div>
+            <a
+              href={PROFILE_DATA.contact.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-forest dark:text-emerald-400 hover:underline"
+            >
+              <Github className="w-4 h-4" />
+              <span>Tous les dépôts GitHub</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+          </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {showMoreProjects && (
+            <div className="mt-8 w-full grid grid-cols-1 md:grid-cols-3 gap-5">
               {SECONDARY_PROJECTS.map((item) => (
                 <article
                   key={item.id}
@@ -398,8 +392,8 @@ export const ProjectsSection: React.FC = () => {
                 </article>
               ))}
             </div>
-          </div>
-        </RevealOnScroll>
+          )}
+        </div>
       </div>
     </section>
   );

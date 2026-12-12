@@ -1,10 +1,12 @@
-import React from 'react';
-import { Award, GraduationCap, Languages, MapPin } from 'lucide-react';
+import React, { useState } from 'react';
+import { Award, ChevronDown, ChevronUp, GraduationCap, Languages, MapPin } from 'lucide-react';
 import { ABOUT_DATA, PROFILE_DATA } from '../data/portfolioData';
 import { SectionHeading } from '../components/SectionHeading';
 import { RevealOnScroll } from '../components/RevealOnScroll';
 
 export const AboutSection: React.FC = () => {
+  const [showMore, setShowMore] = useState(false);
+
   return (
     <section
       id="a-propos"
@@ -18,33 +20,55 @@ export const AboutSection: React.FC = () => {
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Récit humain et professionnel */}
+          {/* Récit concis avec bouton "Lire la suite" */}
           <RevealOnScroll className="lg:col-span-7 space-y-5">
-            {ABOUT_DATA.paragraphs.map((paragraph, idx) => (
-              <p
-                key={idx}
-                className="text-base sm:text-[17px] text-ink-secondary dark:text-dark-secondary leading-[1.75]"
-              >
-                {paragraph}
-              </p>
-            ))}
+            <p className="text-base sm:text-[17px] text-ink-secondary dark:text-dark-secondary leading-[1.75]">
+              {ABOUT_DATA.paragraphs[0]}
+            </p>
+
+            {showMore && (
+              <div className="space-y-5">
+                {ABOUT_DATA.paragraphs.slice(1).map((paragraph, idx) => (
+                  <p
+                    key={idx}
+                    className="text-base sm:text-[17px] text-ink-secondary dark:text-dark-secondary leading-[1.75]"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setShowMore((prev) => !prev)}
+              aria-expanded={showMore}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest dark:text-emerald-400 hover:text-forest-secondary transition-colors"
+            >
+              <span>{showMore ? 'Réduire' : 'Lire la suite'}</span>
+              {showMore ? (
+                <ChevronUp className="w-4 h-4" />
+              ) : (
+                <ChevronDown className="w-4 h-4" />
+              )}
+            </button>
           </RevealOnScroll>
 
           {/* Fiche repère sobre */}
           <RevealOnScroll delayMs={100} className="lg:col-span-5">
-            <div className="rounded-xl bg-canvas dark:bg-dark-canvas border border-hairline dark:border-dark-border p-6 sm:p-7 space-y-6">
+            <div className="rounded-xl bg-canvas dark:bg-dark-canvas border border-hairline dark:border-dark-border p-6 sm:p-7 space-y-5">
               <div className="space-y-4 text-sm">
                 <div className="flex items-start gap-3.5">
                   <GraduationCap className="w-5 h-5 text-forest dark:text-emerald-400 shrink-0 mt-0.5" />
                   <div>
                     <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted dark:text-dark-muted">
-                      Formation universitaire
+                      Formation
                     </p>
                     <p className="font-semibold text-ink dark:text-dark-ink mt-0.5">
                       Licence 3 Ingénierie Informatique — UASZ
                     </p>
                     <p className="text-xs text-ink-secondary dark:text-dark-secondary mt-0.5">
-                      Formation achevée (2023 – 2026) · Résultats finaux &amp; diplôme à confirmer
+                      2023 – 2026 · Résultats finaux &amp; diplôme à confirmer
                     </p>
                   </div>
                 </div>
@@ -100,9 +124,9 @@ export const AboutSection: React.FC = () => {
           </RevealOnScroll>
         </div>
 
-        {/* 4 axes d'intérêt en grille sobre */}
-        <RevealOnScroll delayMs={140}>
-          <div className="mt-14 pt-12 border-t border-hairline dark:border-dark-border grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* 4 axes d'intérêt affichés uniquement quand l'utilisateur clique sur "Lire la suite" */}
+        {showMore && (
+          <div className="mt-12 pt-10 border-t border-hairline dark:border-dark-border grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {ABOUT_DATA.focusAreas.map((area, idx) => (
               <div key={area.title} className="space-y-2">
                 <span className="font-mono text-xs text-forest-secondary dark:text-emerald-400 font-semibold">
@@ -117,7 +141,7 @@ export const AboutSection: React.FC = () => {
               </div>
             ))}
           </div>
-        </RevealOnScroll>
+        )}
       </div>
     </section>
   );
