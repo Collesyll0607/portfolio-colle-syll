@@ -31,6 +31,8 @@ const DEVICON_MAP: Record<string, string> = {
   JavaScript: `${DEVICON_BASE}/javascript/javascript-original.svg`,
   TypeScript: `${DEVICON_BASE}/typescript/typescript-original.svg`,
   React: `${DEVICON_BASE}/react/react-original.svg`,
+  Angular: `${DEVICON_BASE}/angular/angular-original.svg`,
+  Flutter: `${DEVICON_BASE}/flutter/flutter-original.svg`,
   'Spring Boot': `${DEVICON_BASE}/spring/spring-original.svg`,
   Streamlit: `${DEVICON_BASE}/streamlit/streamlit-original.svg`,
   'Apache Kafka': `${DEVICON_BASE}/apachekafka/apachekafka-original.svg`,

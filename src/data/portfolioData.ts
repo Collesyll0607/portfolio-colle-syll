@@ -174,6 +174,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
       'JavaScript',
       'TypeScript',
       'React',
+      'Angular',
+      'Flutter',
       'Spring Boot',
       'Streamlit',
       'API REST',
