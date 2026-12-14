@@ -393,6 +393,7 @@ export const SECONDARY_PROJECTS: SecondaryProject[] = [
       'Application mobile multiplateforme Flutter/Dart connectée à un backend Spring Boot et MySQL pour la découverte du patrimoine et la réservation de circuits.',
     technologies: ['Flutter', 'Dart', 'Spring Boot', 'API REST', 'MySQL'],
     githubUrl: 'https://github.com/Collesyll0607/App_mobile_reservation_visites_touristiques',
+    liveUrl: 'https://collesyll0607.github.io/App_mobile_reservation_visites_touristiques/',
   },
   {
     id: 'gestion-universitaire',
